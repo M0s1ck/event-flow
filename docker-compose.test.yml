@@ -1,0 +1,16 @@
+services:
+  test-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventflow_test
+      POSTGRES_PASSWORD: eventflow_test
+      POSTGRES_DB: eventflow_test
+    ports:
+      - "127.0.0.1:15432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventflow_test -d eventflow_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
