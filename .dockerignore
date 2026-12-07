@@ -2,3 +2,5 @@
 .idea
 *.md
 .env
+build
+artifacts
