@@ -174,3 +174,31 @@ curl http://127.0.0.1:8080/events
 - [Модель угроз](THREAT_MODEL.md)
 - [Проектные решения](DESIGN_DECISIONS.md)
 - [Вклад участников](CONTRIBUTIONS.md)
+
+## 12. Сборка и тесты (S08)
+
+[GitHub Actions](https://github.com/M0s1ck/event-flow/actions/workflows/ci.yaml) запускается при push и pull request. Workflow поднимает PostgreSQL 16, использует Go 1.26.4, собирает сервер и выполняет все тесты с `TEST_DATABASE_URL`, включая интеграционные S06–S07. Команды находятся непосредственно в `.github/workflows/ci.yaml`.
+
+В artifact `s08-evidence-<SHA>-<attempt>` сохраняются лог тестов, собранный бинарник, фактический `checked_commit` и версии Go/PostgreSQL. Результаты загружаются также при ошибке; срок хранения — 30 дней. Для PR `checked_commit` может обозначать временный merge-коммит GitHub. Успешный запуск должен содержать `PASS` для интеграционных тестов, а не `SKIP`.
+
+Для локального повторения нужны Go 1.26.4, C-компилятор для `-race` и Docker с Compose v2 или новее:
+
+```bash
+go build -o build/server ./cmd/server
+docker compose -f docker-compose.test.yml up -d --wait
+TEST_DATABASE_URL='postgres://eventflow_test:eventflow_test@127.0.0.1:15432/eventflow_test?sslmode=disable' go test -race -count=1 -timeout=3m -v ./...
+docker compose -f docker-compose.test.yml down --volumes
+```
+
+Пароль в команде — только для одноразовой учебной БД. Без `TEST_DATABASE_URL` интеграционные тесты пропускаются. В отдельных установках Compose команда называется `docker-compose`.
+
+Сборка и запуск контейнерного стенда описаны в разделе 10: `docker compose up --build`. Если порты заняты, можно выполнить `APP_PORT=18080 DB_PORT=15433 docker compose up -d --build --wait` и проверить `curl --fail http://127.0.0.1:18080/health`. Ожидается HTTP 200 и `{"db":"ok","status":"ok"}`. Остановка — `docker compose down`.
+
+Связь результатов с предыдущими этапами:
+
+- S06, SR-02 / D-01: `TestDataSecurityIntegration` проверяет успешный вход, отказ с неверным паролем без создания сессии и хранение хешей. Механизм — `internal/auth/auth.go` и `internal/api/auth_handlers.go`.
+- S07, SR-04 / T-01 / D-02: `TestAccessCancellationRequiresOwnerIntegration` проверяет разрешённую отмену, отказ другому пользователю без изменения БД и повторную отмену. Механизм — проверка владельца в `internal/api/registration_handlers.go`.
+
+Фактические результаты этих сценариев находятся в логе тестов соответствующего запуска CI. Они подтверждают перечисленные свойства, а не безопасность всех функций приложения.
+
+По S08 другой участник должен повторить сборку, тесты и запуск стенда на указанном коммите. После повторения нужно указать его M-номер, версию и результат. Пока этот шаг не подтверждён.
