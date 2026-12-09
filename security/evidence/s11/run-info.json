@@ -1,0 +1,48 @@
+{
+  "product": "event-flow",
+  "repository": "https://github.com/M0s1ck/event-flow",
+  "branch": "dev/sem11",
+  "before": {
+    "commit": "f1ae9a4f08adc24154401405caebf3cb80d9aa1a",
+    "image_ref": "event-flow:s11-before",
+    "image_id": "sha256:d66bec538aa812aa7e5dc9f39979d8918a5c98ce8f99b2dd7746a1aaf2aea889",
+    "source_sbom": "source.cdx.json",
+    "image_sbom": "image-before.cdx.json",
+    "sca_report": "trivy-fs.json",
+    "image_scan_report": "trivy-image-before.json"
+  },
+  "after": {
+    "commit": "963827d775a4b0165aaaa468043746b54a4b656d",
+    "image_ref": "event-flow:s11-after",
+    "image_id": "sha256:37f0169d1c51f4c22e977b697a6ff4961c77eb64c52f27090411c57ae6b4cdd3",
+    "source_sbom": "source-after.cdx.json",
+    "image_sbom": "image-after.cdx.json",
+    "sca_report": "trivy-fs-after.json",
+    "image_scan_report": "trivy-image-after.json"
+  },
+  "base_images": {
+    "builder_before": "golang:1.26.4-alpine",
+    "builder_after": "golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d",
+    "runtime": "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab"
+  },
+  "tools": {
+    "syft": "1.57.1",
+    "trivy": "0.76.2",
+    "go": "go1.27.5 windows/amd64",
+    "docker": "25.0.3 (desktop-linux)",
+    "trivy_db": {
+      "Version": 2,
+      "UpdatedAt": "2026-12-09T19:19:53.61263495Z",
+      "DownloadedAt": "2026-12-09T20:35:30.3184806Z"
+    }
+  },
+  "scan_date": "2026-12-09 (Europe/Moscow)",
+  "commands": {
+    "source_sbom": "syft dir:. --exclude './.git/**' --source-name event-flow --source-version <commit> -o cyclonedx-json=<file>",
+    "sca": "trivy fs --scanners vuln --format json --output <file> .",
+    "image_build": "docker build -t <tag> .",
+    "image_sbom": "syft <image> -o cyclonedx-json=<file>",
+    "image_scan": "trivy image --scanners vuln --format json --output <file> <image>",
+    "gate": "python scripts/check_supply_chain.py <trivy-fs> <trivy-image>"
+  }
+}

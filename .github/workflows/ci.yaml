@@ -1,4 +1,4 @@
-name: S08 Build and test
+name: Build, test and supply chain
 
 on:
   push:
@@ -126,6 +126,7 @@ jobs:
       - name: Source SBOM (CycloneDX)
         run: |
           syft dir:. --exclude './.git/**' --exclude './artifacts/**' \
+            --exclude './security/evidence/**' \
             -o cyclonedx-json=artifacts/s11/source.cdx.json
 
       - name: SCA of Go module
@@ -148,12 +149,13 @@ jobs:
 
       - name: Record source and image IDs
         run: |
+          image_id=$(docker inspect -f '{{.Id}}' "event-flow:s11-${GITHUB_SHA}")
           {
             echo "checked_commit=$(git rev-parse HEAD)"
             echo "event_commit=${GITHUB_SHA}"
             echo "run_id=${GITHUB_RUN_ID}"
             echo "image_ref=event-flow:s11-${GITHUB_SHA}"
-            echo "image_id=$(docker inspect -f '{{.Id}}' "event-flow:s11-${GITHUB_SHA}")"
+            echo "image_id=${image_id}"
           } > artifacts/s11/run-info.txt
 
       - name: Fail on actionable vulnerabilities

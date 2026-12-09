@@ -42,3 +42,51 @@
   ```
   Результат — [`semgrep-local-after-fix.json`](security/evidence/s09/semgrep-local-after-fix.json): mutable-тег исчез, остался только XSS-сигнал F-02; registry-паки дают тот же остаток — [`semgrep-registry-after-fix.json`](security/evidence/s09/semgrep-registry-after-fix.json). Сравнение: 2 → 1, изменение относится к F-01. Gitleaks после исправления не перезапускался, так как исправление не добавляет секретов; исходные отчёты остаются действительными для той же истории и дерева.
 - **Ограничения вывода и пересмотр:** Semgrep не разобрал `internal/swagger/openapi.yaml:274` и фрагмент `.github/workflows/ci.yaml:56`; registry-паки не зафиксированы побайтно; OSS-версия не заменяет SCA, DAST и проверку инфраструктуры; Gitleaks не видит секреты вне репозитория и за пределами доступной истории. Решение по F-02 пересматривается при появлении динамических данных в обработчике; решение по F-01 — при обновлении версии действия или изменении прав job.
+
+## AVC-02: SCA, SBOM и сканер образа (S11)
+
+- **Автор и личный вклад:** M3 — постановка задачи, выбор Syft/Trivy, области и версий, сборка образа, триаж компонентных находок, обновление `chi` и builder-образа, digest-pinning, CI-шаг и гейт, документирование. См. [CONTRIBUTIONS.md, M3](CONTRIBUTIONS.md#m3).
+- **Объект до:** коммит `f1ae9a4f08adc24154401405caebf3cb80d9aa1a` (вершина S09), чистое detached-дерево в отдельном worktree. Образ `event-flow:s11-before` — `sha256:d66bec538aa812aa7e5dc9f39979d8918a5c98ce8f99b2dd7746a1aaf2aea889`.
+- **Инструмент/версия:** Syft 1.57.1; Trivy 0.76.2, база уязвимостей v2 обновлена `2026-12-09T19:19:53Z`; Go 1.27.5; Docker 25.0.3 (desktop-linux). Точные значения — [`run-info.json`](security/evidence/s11/run-info.json).
+- **Конфигурация/область:** исходники — `syft dir:. --exclude './.git/**'` (CycloneDX 1.7 JSON) и `trivy fs --scanners vuln` (граф `go.mod`/`go.sum`); образ — `docker build`, затем `syft <image>` и `trivy image --scanners vuln` (Debian 12.15 distroless + Go-бинарник). Вне области: push в registry, запуск контейнера/DAST, лицензии, секреты (S09), Kubernetes/registry policy.
+- **Воспроизведение (до):**
+  ```powershell
+  docker build -t event-flow:s11-before .
+  docker inspect --format '{{.Id}}' event-flow:s11-before   # sha256:d66bec…
+  syft dir:. --exclude './.git/**' --source-name event-flow --source-version f1ae9a4 `
+    -o cyclonedx-json=source.cdx.json
+  trivy fs --scanners vuln --format json --output trivy-fs.json .
+  syft event-flow:s11-before -o cyclonedx-json=image-before.cdx.json
+  trivy image --scanners vuln --format json --output trivy-image-before.json event-flow:s11-before
+  python scripts/check_supply_chain.py trivy-fs.json trivy-image-before.json
+  # exit 1; ACTIONABLE HIGH …
+  ```
+  Trivy возвращает exit 0 и при находках; значим результат JSON и гейта. Ненулевой exit гейта — ожидаемый отрицательный результат до исправления.
+- **Первичный результат (до):** [`source.cdx.json`](security/evidence/s11/source.cdx.json) (7 компонентов), [`image-before.cdx.json`](security/evidence/s11/image-before.cdx.json) (26), [`trivy-fs.json`](security/evidence/s11/trivy-fs.json) (1 находка), [`trivy-image-before.json`](security/evidence/s11/trivy-image-before.json) (36: 31 `stdlib`, 4 OS-пакета, 1 `chi`), [`supply-chain-check-before.txt`](security/evidence/s11/supply-chain-check-before.txt) (exit 1).
+- **Сигналы:** `CVE-2026-114437` `github.com/go-chi/chi/v5 v5.3.2 → 5.4.0` (`MEDIUM`); 31 запись `stdlib go1.26.4` (13 `HIGH`, 11 `MEDIUM`, 1 `LOW`, 6 `UNKNOWN`); 4 записи `os-pkgs` в Debian 12.15 (`ca-certificates` 1, `tzdata` 3, `UNKNOWN`).
+- **Интерпретация:** `chi` не используется в режиме `ClientIPFromXFF`/`RealIP`, поэтому конкретный путь недостижим, но зависимость прямая. `stdlib` исполняется в бинарнике, а не остаётся в builder-слое; устаревший patch-уровень Go 1.26.4 даёт исправимые `HIGH`-записи. OS-пакеты приходят из самого свежего на дату digest distroless; приложение их не устанавливает и не имеет shell, путь эксплуатации из кода не показан, но upstream-обновления в образе отсутствуют.
+- **Решение:** F-05 и F-06 подтверждены и исправлены; F-07 — upstream-остаток с обоснованием; F-08 — отрицательный результат SCA исходников после исправления. Подробно — [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md).
+- **Изменение или отклонение:** коммит `2e67608` — `chi v5.4.0`, builder `golang:1.26.12` с digest, digest-pinning runtime-образа, `.dockerignore` для `security/evidence`, CI-job `supply-chain` с проверкой SHA-256 бинарников Syft/Trivy и гейтом; коммит `963827d` — builder и CI на Go 1.27.5 (устраняет последний `stdlib`-finding `CVE-2026-97050`, исправленный только в 1.27.5). F-07 оставлен без изменения образа.
+- **Объект после:** коммит `963827d775a4b0165aaaa468043746b54a4b656d`, чистое detached-дерево в отдельном worktree. Образ `event-flow:s11-after` — `sha256:37f0169d1c51f4c22e977b697a6ff4961c77eb64c52f27090411c57ae6b4cdd3`.
+- **Проверки:**
+  ```powershell
+  go build -o build/server ./cmd/server          # exit 0
+  TEST_DATABASE_URL='postgres://eventflow_test:eventflow_test@127.0.0.1:15432/eventflow_test?sslmode=disable' `
+    go test -count=1 -timeout=3m ./...           # exit 0, PASS
+  python scripts/check_supply_chain.py trivy-fs-after.json trivy-image-after.json
+  # exit 0; 4 UNKNOWN, actionable HIGH/CRITICAL — нет
+  ```
+  Лог тестов — [`go-test-after.txt`](security/evidence/s11/go-test-after.txt). Гейт до исправления — exit 1, после — exit 0.
+- **Rerun:** те же команды и версии на чистом дереве после исправления:
+  ```powershell
+  docker build -t event-flow:s11-after .
+  syft dir:. --exclude './.git/**' --source-name event-flow --source-version 963827d `
+    -o cyclonedx-json=source-after.cdx.json
+  trivy fs --scanners vuln --format json --output trivy-fs-after.json .
+  syft event-flow:s11-after -o cyclonedx-json=image-after.cdx.json
+  trivy image --scanners vuln --format json --output trivy-image-after.json event-flow:s11-after
+  python scripts/check_supply_chain.py trivy-fs-after.json trivy-image-after.json   # exit 0
+  ```
+  Сравнение: SCA исходников 1 → 0; образ 36 → 4 (только OS `UNKNOWN`); SBOM образа 26 компонентов, `chi v5.4.0`, `stdlib go1.27.5`; SBOM исходников 7 компонентов, версия `963827d`. Отчёты — [`trivy-fs-after.json`](security/evidence/s11/trivy-fs-after.json), [`trivy-image-after.json`](security/evidence/s11/trivy-image-after.json), [`supply-chain-check-after.txt`](security/evidence/s11/supply-chain-check-after.txt).
+- **CI:** job `supply-chain` в [`.github/workflows/ci.yaml`](.github/workflows/ci.yaml) скачивает Syft 1.57.1 и Trivy 0.76.2 по закреплённым URL, проверяет SHA-256 архивов, строит SBOM исходников и образа, запускает SCA и скан образа, сохраняет `s11-evidence-<SHA>-<attempt>` и запускает гейт. Фактический запуск GitHub Actions в этом окружении не выполнялся; локальные отчёты и CI-конфигурация воспроизводят один и тот же набор команд. В CI база Trivy скачивается заново, поэтому набор находок может отличаться от локального снимка.
+- **Ограничения вывода и пересмотр:** база Trivy не закреплена digest; образ не опубликован, поэтому указан локальный image ID, а не registry digest; скан не проверяет runtime/DAST; OS-пакеты distroless обновляются только upstream; гейт реагирует только на `HIGH`/`CRITICAL` с исправлением. Пересмотр — при обновлении digest distroless, базы Trivy, Go или зависимостей; при появлении `MEDIUM`/`UNKNOWN`, влияющих на достижимый путь, решение пересматривается вручную.

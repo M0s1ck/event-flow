@@ -1,0 +1,2 @@
+Scanned reports: 2; vulnerabilities: 4 (UNKNOWN=4).
+No actionable HIGH/CRITICAL vulnerabilities with a fixed version.
