@@ -4,7 +4,7 @@
 
 ## AVC-01: SAST и поиск секретов (S09)
 
-- **Автор и личный вклад:** M3 — постановка задачи, выбор инструментов и области, ручной триаж, исправление mutable-тега, негативная проверка и документирование. См. [CONTRIBUTIONS.md, M3](CONTRIBUTIONS.md#m3).
+- **Автор и личный вклад:** M2 — постановка задачи, выбор инструментов и области, ручной триаж, исправление mutable-тега, негативная проверка и документирование. См. [CONTRIBUTIONS.md, M2](CONTRIBUTIONS.md#m2).
 - **Объект до:** коммит `3d26ed0f04c542291e1c1c8d41fa8eaa99ce8eb3` (ветка `main` до S09). Для повторного сканирования «до» создан отдельный worktree на этом коммите; рабочее дерево чистого состояния зафиксировано в отчётах.
 - **Инструмент/версия:** Semgrep CE 1.175.0, образ `semgrep/semgrep@sha256:b94b53d02fd4a022f9eac4e2af1380f5c3c4c21400e79d3336bdff1d1db5e796`; Gitleaks 8.30.1; Go 1.26.12 для сборки и тестов. Версии и дата — [`tool-versions.txt`](security/evidence/s09/tool-versions.txt).
 - **Конфигурация/область:** локальный [`security/semgrep/s09-rules.yml`](security/semgrep/s09-rules.yml), SHA-256 `d029dba8cab3d809ab520301eb5c8b96d3889024d3b1943f7090df42816c140e`; два правила: mutable GitHub Action и прямая запись в `http.ResponseWriter`. Дополнительно — registry-паки `p/default`, `p/supply-chain`, `p/secrets`, `p/gosec`, `p/golang`, `p/owasp-top-ten`, `p/cwe-top-25`, `p/security-audit`. Область: Go-код, GitHub Actions YAML, Docker Compose, `internal/swagger`; исключений нет. Gitleaks — конфигурация по умолчанию, история и рабочее дерево.
