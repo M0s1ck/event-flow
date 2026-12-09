@@ -76,3 +76,96 @@ jobs:
             build/
           if-no-files-found: warn
           retention-days: 30
+
+  supply-chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    env:
+      SYFT_VERSION: v1.57.1
+      TRIVY_VERSION: v0.76.2
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify pinned GitHub Actions
+        run: python3 scripts/check_workflow_pins.py
+
+      - name: Install Syft
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin" artifacts/s11
+          curl -fsSL -o "$RUNNER_TEMP/syft.tar.gz" \
+            "https://github.com/anchore/syft/releases/download/${SYFT_VERSION}/syft_${SYFT_VERSION#v}_linux_amd64.tar.gz"
+          echo "bf52519eb57f675d47c07d43213cb6dff6449f3d6d1147ff6701ed91f44eef0c  $RUNNER_TEMP/syft.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/syft.tar.gz" -C "$RUNNER_TEMP/bin" syft
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Install Trivy
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL -o "$RUNNER_TEMP/trivy.tar.gz" \
+            "https://github.com/aquasecurity/trivy/releases/download/${TRIVY_VERSION}/trivy_${TRIVY_VERSION#v}_Linux-64bit.tar.gz"
+          echo "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf  $RUNNER_TEMP/trivy.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/bin" trivy
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Record tool versions
+        run: |
+          syft version | tee artifacts/s11/tool-versions.txt
+          trivy --version | tee -a artifacts/s11/tool-versions.txt
+          go version | tee -a artifacts/s11/tool-versions.txt
+
+      - name: Source SBOM (CycloneDX)
+        run: |
+          syft dir:. --exclude './.git/**' --exclude './artifacts/**' \
+            -o cyclonedx-json=artifacts/s11/source.cdx.json
+
+      - name: SCA of Go module
+        run: |
+          trivy fs --scanners vuln --format json \
+            --output artifacts/s11/trivy-fs.json .
+
+      - name: Build image
+        run: docker build -t "event-flow:s11-${GITHUB_SHA}" .
+
+      - name: Image SBOM (CycloneDX)
+        run: |
+          syft "event-flow:s11-${GITHUB_SHA}" \
+            -o cyclonedx-json=artifacts/s11/image.cdx.json
+
+      - name: Scan image
+        run: |
+          trivy image --scanners vuln --format json \
+            --output artifacts/s11/trivy-image.json "event-flow:s11-${GITHUB_SHA}"
+
+      - name: Record source and image IDs
+        run: |
+          {
+            echo "checked_commit=$(git rev-parse HEAD)"
+            echo "event_commit=${GITHUB_SHA}"
+            echo "run_id=${GITHUB_RUN_ID}"
+            echo "image_ref=event-flow:s11-${GITHUB_SHA}"
+            echo "image_id=$(docker inspect -f '{{.Id}}' "event-flow:s11-${GITHUB_SHA}")"
+          } > artifacts/s11/run-info.txt
+
+      - name: Fail on actionable vulnerabilities
+        run: |
+          python3 scripts/check_supply_chain.py \
+            artifacts/s11/trivy-fs.json artifacts/s11/trivy-image.json
+
+      - name: Upload S11 evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: s11-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: artifacts/s11/
+          if-no-files-found: warn
+          retention-days: 30
