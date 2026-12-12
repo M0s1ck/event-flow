@@ -93,13 +93,15 @@
 - **Объект после:** коммит `963827d775a4b0165aaaa468043746b54a4b656d`, чистое detached-дерево в отдельном worktree. Образ `event-flow:s11-after` — `sha256:37f0169d1c51f4c22e977b697a6ff4961c77eb64c52f27090411c57ae6b4cdd3`.
 - **Проверки:**
   ```powershell
+  # Рабочая папка: C:\Projects\event-flow (dev/sem11)
+  docker compose -f docker-compose.test.yml up -d   # тестовый PostgreSQL
   go build -o build/server ./cmd/server          # exit 0
-  TEST_DATABASE_URL='postgres://eventflow_test:eventflow_test@127.0.0.1:15432/eventflow_test?sslmode=disable' `
-    go test -count=1 -timeout=3m ./...           # exit 0, PASS
+  $env:TEST_DATABASE_URL = 'postgres://eventflow_test:eventflow_test@127.0.0.1:15432/eventflow_test?sslmode=disable'
+  go test -count=1 -timeout=3m ./...             # exit 0, PASS
   python scripts/check_supply_chain.py trivy-fs-after.json trivy-image-after.json
   # exit 0; 4 UNKNOWN, actionable HIGH/CRITICAL — нет
   ```
-  Лог тестов — [`go-test-after.txt`](security/evidence/s11/go-test-after.txt). Гейт до исправления — exit 1, после — exit 0.
+  Без `TEST_DATABASE_URL` интеграционные проверки пропускаются (`t.Skip` в `internal/api/data_security_integration_test.go`), поэтому переменная задаётся отдельной строкой. Лог тестов — [`go-test-after.txt`](security/evidence/s11/go-test-after.txt). Гейт до исправления — exit 1, после — exit 0.
 - **Rerun:** те же команды и версии на чистом дереве после исправления:
   ```powershell
   docker build -t event-flow:s11-after .
