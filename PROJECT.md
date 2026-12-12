@@ -209,7 +209,7 @@ docker compose -f docker-compose.test.yml down --volumes
 
 Проверка выполнена на коммите `3d26ed0` (до исправления) и `cd59e04` (после). Инструменты: Semgrep CE 1.175.0 из образа `semgrep/semgrep@sha256:b94b53d02fd4a022f9eac4e2af1380f5c3c4c21400e79d3336bdff1d1db5e796`, Gitleaks 8.30.1, Go 1.26.12. Область: Go-код, GitHub Actions YAML, Docker Compose, `internal/swagger`; конфигурация и версии — в [`security/semgrep/`](security/semgrep/README.md) и [`tool-versions.txt`](security/evidence/s09/tool-versions.txt).
 
-Результат: подтверждён и исправлен один дефект — `.github/workflows/ci.yaml` использовал плавающий тег `actions/checkout@v7`; теперь действие привязано к полному SHA `3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), а шаг `Verify pinned GitHub Actions` запускает [`scripts/check_workflow_pins.py`](scripts/check_workflow_pins.py). Одно срабатывание признано ложным: прямая запись статического embedded `openapi.yaml` в `internal/swagger/swagger.go:40` не имеет пользовательского ввода и HTML-контекста. Поиск секретов по истории (13 коммитов) и рабочему дереву находок не дал; действующие секреты не публикуются.
+Результат: подтверждён и исправлен один дефект — `.github/workflows/ci.yaml` использовал плавающий тег `actions/checkout@v7`; теперь действие привязано к полному SHA `3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), а шаг `Verify pinned GitHub Actions` запускает [`scripts/check_workflow_pins.py`](scripts/check_workflow_pins.py). Одно срабатывание признано ложным: прямая запись статического embedded `openapi.yaml` в `internal/swagger/swagger.go:40` не имеет пользовательского ввода и HTML-контекста. Поиск секретов по истории (13 не-merge коммитов, достижимых из `3d26ed0`) и рабочему дереву находок не дал; действующие секреты не публикуются.
 
 Первичные JSON/TXT-отчёты, включая проверки до и после, лежат в [`security/evidence/s09/`](security/evidence/s09/). Обоснование решений — [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md), связка «конфигурация → запуск → сигнал → исправление → rerun» — [AVC-01](AUTOMATED_VERIFICATION_CHAIN.md#avc-01-sast-и-поиск-секретов-s09). Ограничения: `openapi.yaml:274` и фрагмент `ci.yaml:56` не разобраны Semgrep; registry-паки не зафиксированы побайтно; SCA, DAST и проверка развёрнутой инфраструктуры в S09 не входят.
 
@@ -220,6 +220,10 @@ docker run --rm -v "${PWD}:/src" -w /src `
   semgrep/semgrep@sha256:b94b53d02fd4a022f9eac4e2af1380f5c3c4c21400e79d3336bdff1d1db5e796 `
   semgrep scan --config security/semgrep/s09-rules.yml --json --metrics off
 python scripts/check_workflow_pins.py
+gitleaks git . --log-opts "3d26ed0" --redact --report-format json `
+  --report-path security/evidence/s09/gitleaks-history.json
+gitleaks dir . --redact --report-format json `
+  --report-path security/evidence/s09/gitleaks-worktree.json
 ```
 
 ## 14. SCA, SBOM и сканирование образа (S11)
