@@ -1,0 +1,156 @@
+{
+    "rules": [
+        {
+            "id": "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter",
+            "languages": [
+                "go"
+            ],
+            "message": "Detected directly writing or similar in 'http.ResponseWriter.write()'. This bypasses HTML escaping that prevents cross-site scripting vulnerabilities. Instead, use the 'html/template' package and render data using 'template.Execute()'.",
+            "metadata": {
+                "category": "security",
+                "cwe": [
+                    "CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+                ],
+                "owasp": [
+                    "A07:2017 - Cross-Site Scripting (XSS)",
+                    "A03:2021 - Injection",
+                    "A05:2025 - Injection"
+                ],
+                "references": [
+                    "https://blogtitle.github.io/robn-go-security-pearls-cross-site-scripting-xss/"
+                ],
+                "technology": [
+                    "go"
+                ],
+                "confidence": "LOW",
+                "cwe2022-top25": true,
+                "cwe2021-top25": true,
+                "subcategory": [
+                    "audit"
+                ],
+                "likelihood": "LOW",
+                "impact": "MEDIUM",
+                "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                "vulnerability_class": [
+                    "Cross-Site-Scripting (XSS)"
+                ],
+                "source": "https://semgrep.dev/r/go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter",
+                "shortlink": "https://sg.run/EkbA",
+                "semgrep.dev": {
+                    "rule": {
+                        "r_id": 9137,
+                        "rv_id": 1262957,
+                        "rule_id": "GdU71y",
+                        "version_id": "K3TKkoB",
+                        "url": "https://semgrep.dev/playground/r/K3TKkoB/go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter",
+                        "origin": "community",
+                        "path": "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter"
+                    }
+                }
+            },
+            "patterns": [
+                {
+                    "pattern-either": [
+                        {
+                            "pattern-inside": "func $HANDLER(..., $WRITER http.ResponseWriter, ...) {\n  ...\n}\n"
+                        },
+                        {
+                            "pattern-inside": "func $HANDLER(..., $WRITER *http.ResponseWriter, ...) {\n  ...\n}\n"
+                        },
+                        {
+                            "pattern-inside": "func(..., $WRITER http.ResponseWriter, ...) {\n  ...\n}\n"
+                        }
+                    ]
+                },
+                {
+                    "pattern-either": [
+                        {
+                            "pattern": "$WRITER.Write(...)"
+                        },
+                        {
+                            "pattern": "(*$WRITER).Write(...)"
+                        }
+                    ]
+                },
+                {
+                    "pattern-not": "$WRITER.Write([]byte(\"...\"))"
+                }
+            ],
+            "severity": "WARNING"
+        },
+        {
+            "id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+            "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1`.",
+            "severity": "WARNING",
+            "languages": [
+                "yaml"
+            ],
+            "metadata": {
+                "category": "security",
+                "cwe": [
+                    "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+                    "CWE-353: Missing Support for Integrity Check"
+                ],
+                "owasp": [
+                    "A08:2021 - Software and Data Integrity Failures",
+                    "A08:2025 - Software and Data Integrity Failures"
+                ],
+                "references": [
+                    "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+                ],
+                "technology": [
+                    "github-actions"
+                ],
+                "subcategory": [
+                    "vuln"
+                ],
+                "likelihood": "MEDIUM",
+                "impact": "HIGH",
+                "confidence": "HIGH",
+                "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                "vulnerability_class": [
+                    "Cryptographic Issues",
+                    "Other"
+                ],
+                "source": "https://semgrep.dev/r/yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                "shortlink": "https://sg.run/2LgAL",
+                "semgrep.dev": {
+                    "rule": {
+                        "r_id": 288863,
+                        "rv_id": 1413422,
+                        "rule_id": "GdUxYDx",
+                        "version_id": "xyTRDAd",
+                        "url": "https://semgrep.dev/playground/r/xyTRDAd/yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                        "origin": "community",
+                        "path": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+                    }
+                }
+            },
+            "patterns": [
+                {
+                    "pattern-inside": "{steps: ...}"
+                },
+                {
+                    "pattern": "uses: \"$ACTION\"\n"
+                },
+                {
+                    "metavariable-pattern": {
+                        "metavariable": "$ACTION",
+                        "language": "generic",
+                        "patterns": [
+                            {
+                                "pattern-not-regex": "^\\./"
+                            },
+                            {
+                                "pattern-not-regex": "^docker://"
+                            },
+                            {
+                                "pattern-not-regex": "@[0-9a-f]{40}(\\s|$)"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

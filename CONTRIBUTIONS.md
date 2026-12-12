@@ -16,6 +16,8 @@
 | --- | --- | --- |
 | Модель угроз | Архитектурный вид, границы доверия TB-1/TB-2, угрозы T-01–T-10 со связями с SR и приоритетный набор | [THREAT_MODEL.md](THREAT_MODEL.md), commit `012dd1f`, PR [#3](https://github.com/M0s1ck/event-flow/pull/3) |
 | Точки входа API | Составил таблицу HTTP-эндпоинтов, по которой потом строились угрозы и реализован сервер | [THREAT_MODEL.md, «Модель продукта»](THREAT_MODEL.md#модель-продукта), commit `012dd1f` |
+| SAST и поиск секретов S09 | Поставил задачу, выбрал Semgrep/Gitleaks и область, провёл триаж, исправил mutable-тег действия, добавил негативную проверку привязки SHA и сохранил отчёты до/после | [Реестр](FINDINGS_REGISTER.md), [AVC-01](AUTOMATED_VERIFICATION_CHAIN.md#avc-01-sast-и-поиск-секретов-s09), [evidence](security/evidence/s09/), [использование ИИ](AI_USAGE.md#s09-sast-и-поиск-секретов) |
+| SCA, SBOM и образ S11 | Поставил задачу, выбрал Syft/Trivy и область, собрал образ, провёл триаж компонентных находок, обновил `chi` и Go builder, закрепил digest, добавил воспроизводимый CI-job и гейт | [Реестр](FINDINGS_REGISTER.md), [AVC-02](AUTOMATED_VERIFICATION_CHAIN.md#avc-02-sca-sbom-и-сканер-образа-s11), [evidence](security/evidence/s11/), [использование ИИ](AI_USAGE.md#s11-sca-sbom-и-образ) |
 
 ## M3
 

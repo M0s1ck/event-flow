@@ -49,3 +49,19 @@
 - Вклад участника: постановка задачи и выбор простого workflow по примеру курса.
 - Помощь ИИ: адаптация GitHub Actions под Go/PostgreSQL, инструкция и запуск проверок.
 - Результат: `.github/workflows/ci.yaml`, раздел 12 `PROJECT.md`.
+
+## S09: SAST и поиск секретов
+
+- Участник: M2.
+- Вклад участника: постановка задачи, выбор Semgrep CE и Gitleaks, определение области и версий, ручной триаж находок, исправление mutable-тега GitHub Action, негативная проверка привязки SHA, сохранение отчётов до/после.
+- Помощь ИИ: подготовка команд запуска, локальный конфиг правил, черновики реестра находок и цепочки проверки, прогон сканирований и тестов.
+- Проверка человеком: подтверждены применимость находок, ложность XSS-сигнала на статическом `openapi.yaml` и отсутствие секретов; решения сверены с исходным кодом и результатами rerun.
+- Результат: `.github/workflows/ci.yaml`, `scripts/check_workflow_pins.py`, `security/`, `FINDINGS_REGISTER.md`, `AUTOMATED_VERIFICATION_CHAIN.md`, раздел 13 `PROJECT.md`.
+
+## S11: SCA, SBOM и образ
+
+- Участник: M2.
+- Вклад участника: постановка задачи, выбор Syft/Trivy, определение области и версий, сборка образа, триаж компонентных находок, обновление `chi` и Go builder, digest-pinning базовых образов, добавление CI-job и гейта, фиксация before/after.
+- Помощь ИИ: подготовка команд Syft/Trivy, разбор JSON/SBOM, черновики реестра и цепочки, локальные прогоны сканирований и тестов.
+- Проверка человеком: сверены прямой граф зависимостей и использование middleware `chi`, проверена достижимость stdlib-путей, подтверждён остаток OS-пакетов distroless и отсутствие actionable `HIGH`/`CRITICAL` после исправления.
+- Результат: `Dockerfile`, `go.mod`/`go.sum`, `.dockerignore`, `.github/workflows/ci.yaml`, `scripts/check_supply_chain.py`, `security/evidence/s11/`, `FINDINGS_REGISTER.md`, `AUTOMATED_VERIFICATION_CHAIN.md`, раздел 14 `PROJECT.md`.
