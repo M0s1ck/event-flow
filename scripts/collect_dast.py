@@ -41,6 +41,14 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def has_nosniff(headers: str) -> bool:
+    for line in headers.splitlines()[1:]:
+        name, separator, value = line.partition(":")
+        if separator and name.lower() == "x-content-type-options":
+            return value.strip().lower() == "nosniff"
+    return False
+
+
 def api(component: str, kind: str, action: str, **params: object) -> dict:
     data = urllib.parse.urlencode(params).encode()
     # ZAP recognises this API hostname even when Docker maps a different host port.
@@ -133,7 +141,7 @@ class Scan:
         self.observations.append(row)
         if status != expected:
             raise RuntimeError(f"{self.role}: {method} {path}: HTTP {status}, expected {expected}")
-        if self.expect_fixed and "x-content-type-options: nosniff" not in response_headers.lower():
+        if self.expect_fixed and not has_nosniff(response_headers):
             raise RuntimeError(f"Missing nosniff: {method} {path}")
         return value
 
@@ -263,8 +271,9 @@ class Scan:
                            "headers": headers, "body": self.redact(body)})
             if status != expected:
                 raise RuntimeError("Direct confirmation failed: " + label)
-            if label == "owner participants and unchanged registrations" and len(body) != 2:
-                raise RuntimeError("Denied cancellation changed participants")
+            if label == "owner participants and unchanged registrations":
+                if len(body) != 2 or {p["contacts"] for p in body} != {"alice@example.invalid", "bob@example.invalid"}:
+                    raise RuntimeError("Denied cancellation changed participants")
             if label == "public event after refused cancellation" and body["free_seats"] != 1:
                 raise RuntimeError("Denied cancellation changed free seats")
         save(self.output / "manual-checks.json", checks)
@@ -310,22 +319,32 @@ def main() -> int:
         scan.run()
         info["completed"] = True
         info["requests"] = len(scan.observations)
-        print("S12 DAST completed; reports: " + str(output), flush=True)
-        return 0
     except Exception as error:
         info["error"] = str(scan.redact(str(error)))
-        print("S12 DAST incomplete: " + info["error"], file=sys.stderr)
-        return 1
     finally:
         save(output / "http-observations.json", scan.observations)
         # Never persist ZAP sessions or container logs containing live credentials.
-        info["finished_at"] = datetime.now(timezone.utc).isoformat()
         info["sha256"] = {p.name: digest(p) for p in sorted(output.iterdir()) if p.is_file()}
         info["config_sha256"] = {str(p.relative_to(ROOT)): digest(p) for p in
                                  [SCOPE, ROOT / "docker-compose.dast.yml", Path(__file__).resolve()]}
-        info["cleanup_exit_code"] = subprocess.run([*compose, "down", "--volumes", "--remove-orphans"],
-                                                    cwd=ROOT, stdout=subprocess.DEVNULL).returncode
+        try:
+            info["cleanup_exit_code"] = subprocess.run(
+                [*compose, "down", "--volumes", "--remove-orphans"],
+                cwd=ROOT, stdout=subprocess.DEVNULL, timeout=60,
+            ).returncode
+        except (OSError, subprocess.TimeoutExpired) as error:
+            info["cleanup_exit_code"] = None
+            info["cleanup_error"] = str(scan.redact(str(error)))
+        if info["cleanup_exit_code"] != 0:
+            info["completed"] = False
+            info.setdefault("error", "Test stand cleanup failed; see cleanup_exit_code/cleanup_error")
+        info["finished_at"] = datetime.now(timezone.utc).isoformat()
         save(output / "run-info.json", info)
+    if not info["completed"]:
+        print("S12 DAST incomplete: " + info["error"], file=sys.stderr)
+        return 1
+    print("S12 DAST completed; reports: " + str(output), flush=True)
+    return 0
 
 
 if __name__ == "__main__":

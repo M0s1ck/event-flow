@@ -1,0 +1,257 @@
+?   	github.com/M0s1ck/event-flow/cmd/server	[no test files]
+=== RUN   TestAccessRequiresSessionIntegration
+2026/12/13 16:09:09 applied migration 001_init.sql
+2026/12/13 16:09:11 [senya-B450M-S2H/Zo9jH0Gjyj-000001] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 2.22953196s
+2026/12/13 16:09:13 [senya-B450M-S2H/Zo9jH0Gjyj-000002] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 2.340040956s
+2026/12/13 16:09:13 [senya-B450M-S2H/Zo9jH0Gjyj-000003] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 6.573862ms
+2026/12/13 16:09:16 [senya-B450M-S2H/Zo9jH0Gjyj-000004] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 120B in 2.434183281s
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000005] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 2.280837587s
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000006] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 114B in 2.731017ms
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000007] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 4.414505ms
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000008] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 7.413006ms
+=== RUN   TestAccessRequiresSessionIntegration/missing_token
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/POST_/events
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000009] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 144.092µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/POST_/events/1/registrations
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000010] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 104.687µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/DELETE_/registrations/1
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000011] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 119.766µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/GET_/registrations/my
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000012] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 220.256µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/GET_/events/1/participants
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000013] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 175.501µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/GET_/me
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000014] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 117.041µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/PATCH_/me
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000015] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 82.807µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/POST_/auth/logout
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000016] "POST http://example.com/auth/logout HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 100.56µs
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/POST_/events
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000017] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.325783ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/POST_/events/1/registrations
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000018] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.661857ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/DELETE_/registrations/1
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000019] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.15442ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/GET_/registrations/my
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000020] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.354177ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/GET_/events/1/participants
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000021] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.169288ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/GET_/me
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000022] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.212739ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/PATCH_/me
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000023] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.025677ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/POST_/auth/logout
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000024] "POST http://example.com/auth/logout HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.26031ms
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000025] "GET http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 200 180B in 2.555765ms
+2026/12/13 16:09:18 [senya-B450M-S2H/Zo9jH0Gjyj-000026] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 114B in 1.998954ms
+--- PASS: TestAccessRequiresSessionIntegration (9.52s)
+    --- PASS: TestAccessRequiresSessionIntegration/missing_token (0.02s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/POST_/events (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/POST_/events/1/registrations (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/DELETE_/registrations/1 (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/GET_/registrations/my (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/GET_/events/1/participants (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/GET_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/PATCH_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/POST_/auth/logout (0.00s)
+    --- PASS: TestAccessRequiresSessionIntegration/unknown_token (0.03s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/POST_/events (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/POST_/events/1/registrations (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/DELETE_/registrations/1 (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/GET_/registrations/my (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/GET_/events/1/participants (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/GET_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/PATCH_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/POST_/auth/logout (0.00s)
+=== RUN   TestAccessRegistrationUsesSessionIdentityIntegration
+=== RUN   TestAccessRegistrationUsesSessionIdentityIntegration/person_id
+2026/12/13 16:09:18 applied migration 001_init.sql
+2026/12/13 16:09:21 [senya-B450M-S2H/Zo9jH0Gjyj-000027] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 2.581553322s
+2026/12/13 16:09:23 [senya-B450M-S2H/Zo9jH0Gjyj-000028] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 101B in 2.003127828s
+2026/12/13 16:09:23 [senya-B450M-S2H/Zo9jH0Gjyj-000029] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 4.735099ms
+2026/12/13 16:09:25 [senya-B450M-S2H/Zo9jH0Gjyj-000030] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 2.043840706s
+2026/12/13 16:09:27 [senya-B450M-S2H/Zo9jH0Gjyj-000031] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 2.185843324s
+2026/12/13 16:09:27 [senya-B450M-S2H/Zo9jH0Gjyj-000032] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.478349ms
+2026/12/13 16:09:29 [senya-B450M-S2H/Zo9jH0Gjyj-000033] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.696085167s
+2026/12/13 16:09:31 [senya-B450M-S2H/Zo9jH0Gjyj-000034] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.849056895s
+2026/12/13 16:09:31 [senya-B450M-S2H/Zo9jH0Gjyj-000035] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 3.315489ms
+2026/12/13 16:09:31 [senya-B450M-S2H/Zo9jH0Gjyj-000036] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 4.651533ms
+2026/12/13 16:09:31 [senya-B450M-S2H/Zo9jH0Gjyj-000037] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 7.051564ms
+2026/12/13 16:09:31 [senya-B450M-S2H/Zo9jH0Gjyj-000038] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 6.407978ms
+=== RUN   TestAccessRegistrationUsesSessionIdentityIntegration/personId
+2026/12/13 16:09:31 applied migration 001_init.sql
+2026/12/13 16:09:33 [senya-B450M-S2H/Zo9jH0Gjyj-000039] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 2.372130542s
+2026/12/13 16:09:35 [senya-B450M-S2H/Zo9jH0Gjyj-000040] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 2.019464723s
+2026/12/13 16:09:35 [senya-B450M-S2H/Zo9jH0Gjyj-000041] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.818059ms
+2026/12/13 16:09:37 [senya-B450M-S2H/Zo9jH0Gjyj-000042] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.972754632s
+2026/12/13 16:09:39 [senya-B450M-S2H/Zo9jH0Gjyj-000043] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.800981106s
+2026/12/13 16:09:39 [senya-B450M-S2H/Zo9jH0Gjyj-000044] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.067884ms
+2026/12/13 16:09:41 [senya-B450M-S2H/Zo9jH0Gjyj-000045] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.788949039s
+2026/12/13 16:09:43 [senya-B450M-S2H/Zo9jH0Gjyj-000046] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.753267871s
+2026/12/13 16:09:43 [senya-B450M-S2H/Zo9jH0Gjyj-000047] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.29336ms
+2026/12/13 16:09:43 [senya-B450M-S2H/Zo9jH0Gjyj-000048] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 7.251592ms
+2026/12/13 16:09:43 [senya-B450M-S2H/Zo9jH0Gjyj-000049] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 8.3159ms
+2026/12/13 16:09:43 [senya-B450M-S2H/Zo9jH0Gjyj-000050] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.468178ms
+--- PASS: TestAccessRegistrationUsesSessionIdentityIntegration (24.46s)
+    --- PASS: TestAccessRegistrationUsesSessionIdentityIntegration/person_id (12.58s)
+    --- PASS: TestAccessRegistrationUsesSessionIdentityIntegration/personId (11.89s)
+=== RUN   TestAccessCancellationRequiresOwnerIntegration
+2026/12/13 16:09:43 applied migration 001_init.sql
+2026/12/13 16:09:45 [senya-B450M-S2H/Zo9jH0Gjyj-000051] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.773588217s
+2026/12/13 16:09:47 [senya-B450M-S2H/Zo9jH0Gjyj-000052] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.895351241s
+2026/12/13 16:09:47 [senya-B450M-S2H/Zo9jH0Gjyj-000053] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.367468ms
+2026/12/13 16:09:48 [senya-B450M-S2H/Zo9jH0Gjyj-000054] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.777686194s
+2026/12/13 16:09:50 [senya-B450M-S2H/Zo9jH0Gjyj-000055] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.959910381s
+2026/12/13 16:09:50 [senya-B450M-S2H/Zo9jH0Gjyj-000056] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 3.112036ms
+2026/12/13 16:09:52 [senya-B450M-S2H/Zo9jH0Gjyj-000057] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.752692234s
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000058] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.707406322s
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000059] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 1.577608ms
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000060] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 3.430657ms
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000061] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 4.217042ms
+=== RUN   TestAccessCancellationRequiresOwnerIntegration/other_participant
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000062] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 2.105185ms
+=== RUN   TestAccessCancellationRequiresOwnerIntegration/event_organizer
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000063] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 1.497046ms
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000064] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 204 0B in 2.612813ms
+2026/12/13 16:09:54 [senya-B450M-S2H/Zo9jH0Gjyj-000065] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 1.786513ms
+--- PASS: TestAccessCancellationRequiresOwnerIntegration (11.03s)
+    --- PASS: TestAccessCancellationRequiresOwnerIntegration/other_participant (0.00s)
+    --- PASS: TestAccessCancellationRequiresOwnerIntegration/event_organizer (0.00s)
+=== RUN   TestAccessPublicationRequiresOrganizerIntegration
+2026/12/13 16:09:54 applied migration 001_init.sql
+2026/12/13 16:09:56 [senya-B450M-S2H/Zo9jH0Gjyj-000066] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.743827457s
+2026/12/13 16:09:57 [senya-B450M-S2H/Zo9jH0Gjyj-000067] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.748655162s
+2026/12/13 16:09:57 [senya-B450M-S2H/Zo9jH0Gjyj-000068] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.197457ms
+2026/12/13 16:09:59 [senya-B450M-S2H/Zo9jH0Gjyj-000069] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 120B in 1.777409091s
+2026/12/13 16:10:01 [senya-B450M-S2H/Zo9jH0Gjyj-000070] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.914175102s
+2026/12/13 16:10:01 [senya-B450M-S2H/Zo9jH0Gjyj-000071] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 114B in 1.668601ms
+2026/12/13 16:10:01 [senya-B450M-S2H/Zo9jH0Gjyj-000072] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 869.873µs
+2026/12/13 16:10:01 [senya-B450M-S2H/Zo9jH0Gjyj-000073] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 177B in 3.053024ms
+--- PASS: TestAccessPublicationRequiresOrganizerIntegration (7.32s)
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration
+2026/12/13 16:10:01 applied migration 001_init.sql
+2026/12/13 16:10:03 [senya-B450M-S2H/Zo9jH0Gjyj-000074] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 118B in 1.81349335s
+2026/12/13 16:10:05 [senya-B450M-S2H/Zo9jH0Gjyj-000075] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.751759994s
+2026/12/13 16:10:05 [senya-B450M-S2H/Zo9jH0Gjyj-000076] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 112B in 3.02424ms
+2026/12/13 16:10:07 [senya-B450M-S2H/Zo9jH0Gjyj-000077] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 118B in 1.79956386s
+2026/12/13 16:10:08 [senya-B450M-S2H/Zo9jH0Gjyj-000078] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.696832678s
+2026/12/13 16:10:08 [senya-B450M-S2H/Zo9jH0Gjyj-000079] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 112B in 4.836392ms
+2026/12/13 16:10:10 [senya-B450M-S2H/Zo9jH0Gjyj-000080] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.781802656s
+2026/12/13 16:10:12 [senya-B450M-S2H/Zo9jH0Gjyj-000081] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.696291106s
+2026/12/13 16:10:12 [senya-B450M-S2H/Zo9jH0Gjyj-000082] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 1.735307ms
+2026/12/13 16:10:13 [senya-B450M-S2H/Zo9jH0Gjyj-000083] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.690852699s
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000084] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.680642882s
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000085] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 3.749099ms
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000086] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 180B in 6.916048ms
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000087] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 180B in 4.499245ms
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000088] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 7.698665ms
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000089] "POST http://example.com/events/2/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.435988ms
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/guest
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000090] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 83.097µs
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/other_organizer
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000091] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 1.408931ms
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/registered_participant
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000092] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 805.481µs
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/unregistered_participant
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000093] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 894.128µs
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000094] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 200 116B in 3.909291ms
+2026/12/13 16:10:15 [senya-B450M-S2H/Zo9jH0Gjyj-000095] "GET http://example.com/events/2/participants HTTP/1.1" from 192.0.2.1:1234 - 200 116B in 1.886191ms
+--- PASS: TestAccessParticipantsRequireEventOwnerIntegration (14.09s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/guest (0.00s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/other_organizer (0.00s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/registered_participant (0.00s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/unregistered_participant (0.00s)
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration
+2026/12/13 16:10:15 applied migration 001_init.sql
+2026/12/13 16:10:17 [senya-B450M-S2H/Zo9jH0Gjyj-000096] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.672700156s
+2026/12/13 16:10:19 [senya-B450M-S2H/Zo9jH0Gjyj-000097] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.628028062s
+2026/12/13 16:10:19 [senya-B450M-S2H/Zo9jH0Gjyj-000098] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 2.210042ms
+2026/12/13 16:10:20 [senya-B450M-S2H/Zo9jH0Gjyj-000099] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.701823151s
+2026/12/13 16:10:22 [senya-B450M-S2H/Zo9jH0Gjyj-000100] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.664307991s
+2026/12/13 16:10:22 [senya-B450M-S2H/Zo9jH0Gjyj-000101] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.537471ms
+2026/12/13 16:10:24 [senya-B450M-S2H/Zo9jH0Gjyj-000102] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.715145394s
+2026/12/13 16:10:25 [senya-B450M-S2H/Zo9jH0Gjyj-000103] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.717552358s
+2026/12/13 16:10:25 [senya-B450M-S2H/Zo9jH0Gjyj-000104] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 3.228837ms
+2026/12/13 16:10:27 [senya-B450M-S2H/Zo9jH0Gjyj-000105] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 126B in 1.690334109s
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000106] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.794105385s
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000107] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 132B in 2.246792ms
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000108] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 3.53817ms
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000109] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 5.443858ms
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000110] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.503955ms
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration/A
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000111] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 200 171B in 3.614996ms
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000112] "GET http://example.com/registrations/my?person_id=3 HTTP/1.1" from 192.0.2.1:1234 - 200 171B in 2.260137ms
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration/B
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000113] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 200 171B in 1.778939ms
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000114] "GET http://example.com/registrations/my?person_id=2 HTTP/1.1" from 192.0.2.1:1234 - 200 171B in 1.566197ms
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration/no_registrations
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000115] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 200 3B in 1.344308ms
+2026/12/13 16:10:29 [senya-B450M-S2H/Zo9jH0Gjyj-000116] "GET http://example.com/registrations/my?person_id=2 HTTP/1.1" from 192.0.2.1:1234 - 200 3B in 1.272312ms
+--- PASS: TestAccessMyRegistrationsAreIsolatedIntegration (13.73s)
+    --- PASS: TestAccessMyRegistrationsAreIsolatedIntegration/A (0.01s)
+    --- PASS: TestAccessMyRegistrationsAreIsolatedIntegration/B (0.00s)
+    --- PASS: TestAccessMyRegistrationsAreIsolatedIntegration/no_registrations (0.00s)
+=== RUN   TestDataSecurityIntegration
+2026/12/13 16:10:29 applied migration 001_init.sql
+2026/12/13 16:10:31 [senya-B450M-S2H/Zo9jH0Gjyj-000117] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 130B in 1.756490396s
+2026/12/13 16:10:33 [senya-B450M-S2H/Zo9jH0Gjyj-000118] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 101B in 1.759299409s
+=== RUN   TestDataSecurityIntegration/password_and_token_storage
+=== RUN   TestDataSecurityIntegration/wrong_password_creates_no_session
+2026/12/13 16:10:36 [senya-B450M-S2H/Zo9jH0Gjyj-000119] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.755840438s
+=== RUN   TestDataSecurityIntegration/public_event_responses
+2026/12/13 16:10:36 [senya-B450M-S2H/Zo9jH0Gjyj-000120] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 193B in 6.060392ms
+=== RUN   TestDataSecurityIntegration/public_event_responses//events
+2026/12/13 16:10:36 [senya-B450M-S2H/Zo9jH0Gjyj-000121] "GET http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 200 195B in 3.471825ms
+=== RUN   TestDataSecurityIntegration/public_event_responses//events/1
+2026/12/13 16:10:36 [senya-B450M-S2H/Zo9jH0Gjyj-000122] "GET http://example.com/events/1 HTTP/1.1" from 192.0.2.1:1234 - 200 193B in 984.299µs
+--- PASS: TestDataSecurityIntegration (7.06s)
+    --- PASS: TestDataSecurityIntegration/password_and_token_storage (1.65s)
+    --- PASS: TestDataSecurityIntegration/wrong_password_creates_no_session (1.76s)
+    --- PASS: TestDataSecurityIntegration/public_event_responses (0.01s)
+        --- PASS: TestDataSecurityIntegration/public_event_responses//events (0.00s)
+        --- PASS: TestDataSecurityIntegration/public_event_responses//events/1 (0.00s)
+=== RUN   TestProfileFieldsIntegration
+2026/12/13 16:10:36 applied migration 001_init.sql
+2026/12/13 16:10:38 [senya-B450M-S2H/Zo9jH0Gjyj-000123] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 120B in 1.694963199s
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000124] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.747226184s
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000125] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 111B in 2.509288ms
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000126] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 400 30B in 886.514µs
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000127] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 681.867µs
+--- PASS: TestProfileFieldsIntegration (3.56s)
+=== RUN   TestPatchMeRejectsRoleBeforeWriting
+--- PASS: TestPatchMeRejectsRoleBeforeWriting (0.00s)
+=== RUN   TestResponsesPreventMIMESniffing
+=== RUN   TestResponsesPreventMIMESniffing/GET_/swagger/
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000128] "GET http://example.com/swagger/ HTTP/1.1" from 192.0.2.1:1234 - 200 449B in 31.048µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/swagger/openapi.yaml
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000129] "GET http://example.com/swagger/openapi.yaml HTTP/1.1" from 192.0.2.1:1234 - 200 14793B in 113.494µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/me
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000130] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 89.609µs
+=== RUN   TestResponsesPreventMIMESniffing/POST_/events
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000131] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 84.149µs
+=== RUN   TestResponsesPreventMIMESniffing/POST_/auth/register
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000132] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 400 30B in 144.443µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/events/not-an-id
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000133] "GET http://example.com/events/not-an-id HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 86.984µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/missing-route
+2026/12/13 16:10:40 [senya-B450M-S2H/Zo9jH0Gjyj-000134] "GET http://example.com/missing-route HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 15.268µs
+--- PASS: TestResponsesPreventMIMESniffing (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/swagger/ (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/swagger/openapi.yaml (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/me (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/POST_/events (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/POST_/auth/register (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/events/not-an-id (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/missing-route (0.00s)
+PASS
+ok  	github.com/M0s1ck/event-flow/internal/api	94.058s
+=== RUN   TestPasswordHashing
+--- PASS: TestPasswordHashing (13.35s)
+=== RUN   TestSessionTokenHash
+--- PASS: TestSessionTokenHash (0.00s)
+PASS
+ok  	github.com/M0s1ck/event-flow/internal/auth	16.361s
+?   	github.com/M0s1ck/event-flow/internal/config	[no test files]
+?   	github.com/M0s1ck/event-flow/internal/storage	[no test files]
+?   	github.com/M0s1ck/event-flow/internal/swagger	[no test files]

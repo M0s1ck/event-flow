@@ -24,6 +24,18 @@ python3 scripts/collect_dast.py --stage after --expect-fixed
 
 Успешное завершение: код 0, `completed: true` в `run-info.json`, все HTTP-коды совпадают с ожидаемыми, пассивная очередь опустела. `--expect-fixed` дополнительно требует `X-Content-Type-Options: nosniff` во всех ответах ZAP. Наличие alerts само по себе не означает технический сбой: их нужно разбирать в едином реестре. Код 1/`completed: false` означает незавершённый прогон; частичные файлы не являются успешным результатом.
 
+Успех сообщается после удаления стенда. Ошибка или таймаут удаления (60 секунд) дают код 1 и `completed: false`; причина сохраняется в метаданных. Проверка `nosniff` сравнивает имя заголовка и его полное значение. Регрессионные проверки коллектора без Docker запускаются командой `python3 -m unittest discover -s scripts -p 'test_collect_dast.py' -v`; тот же шаг выполняется в CI.
+
+Для отдельной ручной проверки заголовка поднимите свой одноразовый стенд (в PowerShell вместо `curl` используйте `curl.exe`):
+
+```bash
+docker compose -p eventflow-s12-manual -f docker-compose.dast.yml up -d --build
+curl -i http://127.0.0.1:18082/health
+docker compose -p eventflow-s12-manual -f docker-compose.dast.yml down --volumes
+```
+
+После готовности БД ожидаются HTTP 200 и `X-Content-Type-Options: nosniff`. Для проверки ролей используйте матрицу ниже и тестовые аккаунты; положительные и отрицательные ответы уже сохранены отдельно от alerts. Ничего не направляйте на чужие адреса.
+
 ## Фактическое покрытие
 
 | Сессия | Что отправляется и проверяется |

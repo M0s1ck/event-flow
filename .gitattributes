@@ -1,0 +1,3 @@
+# Keep raw Compose output byte-for-byte; its SHA-256 is recorded in run-info.json.
+security/evidence/s12/** -text
+security/evidence/s12/**/compose-build.log -whitespace
