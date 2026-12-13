@@ -34,3 +34,6 @@ go.work.sum
 # Build and CI results
 build/
 artifacts/
+
+# Python helper scripts
+__pycache__/

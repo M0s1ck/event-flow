@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+    environment:
+      POSTGRES_USER: eventflow_dast
+      POSTGRES_PASSWORD: eventflow_dast
+      POSTGRES_DB: eventflow_dast
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventflow_dast -d eventflow_dast"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    networks: [dast]
+
+  app:
+    build: .
+    environment:
+      HTTP_ADDR: ":8080"
+      DATABASE_URL: postgres://eventflow_dast:eventflow_dast@db:5432/eventflow_dast?sslmode=disable
+      SWAGGER_ENABLED: "true"
+    ports:
+      - "127.0.0.1:18082:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [dast]
+
+  zap:
+    image: zaproxy/zap-bare@sha256:e9421ba95e28b0a901738be36ef3bc5697844185b839e1ae12ff1089a85821bc
+    command:
+      - zap.sh
+      - -daemon
+      - -host
+      - 0.0.0.0
+      - -port
+      - "8080"
+      - -silent
+      - -config
+      - api.disablekey=true
+      - -config
+      - api.addrs.addr.name=.*
+      - -config
+      - api.addrs.addr.regex=true
+      - -config
+      - autoupdate.checkOnStart=false
+    ports:
+      - "127.0.0.1:18092:8080"
+    networks: [dast]
+
+networks:
+  dast:
+    driver: bridge

@@ -1,0 +1,8 @@
+{
+  "target": "http://app:8080",
+  "include_regex": "http://app:8080/(health|events(?:/[0-9]+(?:/participants|/registrations)?)?|auth/(?:register|login|logout)|me|registrations/(?:my|[0-9]+)|swagger/(?:openapi\\.yaml)?)",
+  "mode": "protect",
+  "analysis": "passive only; explicit requests through core.sendRequest",
+  "roles": ["anon", "organizer", "other-organizer", "participant"],
+  "excluded": ["active scan", "spider", "brute force", "CDN requests", "external hosts", "TLS/reverse proxy", "concurrent requests"]
+}
