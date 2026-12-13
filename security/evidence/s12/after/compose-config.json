@@ -1,0 +1,101 @@
+{
+  "name": "eventflow-s12-after",
+  "networks": {
+    "dast": {
+      "name": "eventflow-s12-after_dast",
+      "driver": "bridge",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "app": {
+      "build": {
+        "context": "/home/senya/code/hse/rbpo/event-flow",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "depends_on": {
+        "db": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "DATABASE_URL": "postgres://eventflow_dast:eventflow_dast@db:5432/eventflow_dast?sslmode=disable",
+        "HTTP_ADDR": ":8080",
+        "SWAGGER_ENABLED": "true"
+      },
+      "networks": {
+        "dast": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "18082",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "db": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "eventflow_dast",
+        "POSTGRES_PASSWORD": "eventflow_dast",
+        "POSTGRES_USER": "eventflow_dast"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U eventflow_dast -d eventflow_dast"
+        ],
+        "timeout": "3s",
+        "interval": "1s",
+        "retries": 30
+      },
+      "image": "postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6",
+      "networks": {
+        "dast": null
+      },
+      "tmpfs": [
+        "/var/lib/postgresql/data"
+      ]
+    },
+    "zap": {
+      "command": [
+        "zap.sh",
+        "-daemon",
+        "-host",
+        "0.0.0.0",
+        "-port",
+        "8080",
+        "-silent",
+        "-config",
+        "api.disablekey=true",
+        "-config",
+        "api.addrs.addr.name=.*",
+        "-config",
+        "api.addrs.addr.regex=true",
+        "-config",
+        "autoupdate.checkOnStart=false"
+      ],
+      "entrypoint": null,
+      "image": "zaproxy/zap-bare@sha256:e9421ba95e28b0a901738be36ef3bc5697844185b839e1ae12ff1089a85821bc",
+      "networks": {
+        "dast": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "18092",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  }
+}
