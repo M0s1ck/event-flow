@@ -36,6 +36,8 @@ func NewServer(db *sql.DB, cfg config.Config) *Server {
 }
 
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	// S12: сохраняем объявленный MIME-тип для API, Swagger и ответов об ошибках.
+	w.Header().Set("X-Content-Type-Options", "nosniff")
 	s.router.ServeHTTP(w, r)
 }
 
