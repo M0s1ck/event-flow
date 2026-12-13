@@ -1,0 +1,11 @@
+Project commit before: f1ae9a4f08adc24154401405caebf3cb80d9aa1a
+Project commit after: 963827d775a4b0165aaaa468043746b54a4b656d
+Scanned branch: dev/sem11
+Scan date: 2026-12-09/10 (Europe/Moscow)
+Syft: 1.57.1
+Trivy: 0.76.2
+Trivy DB: version 2, updated 2026-12-09T19:19:53Z, downloaded 2026-12-09T20:35:30Z
+Go: go1.27.5 windows/amd64
+Docker: 25.0.3 (desktop-linux)
+Image before: sha256:d66bec538aa812aa7e5dc9f39979d8918a5c98ce8f99b2dd7746a1aaf2aea889
+Image after: sha256:37f0169d1c51f4c22e977b697a6ff4961c77eb64c52f27090411c57ae6b4cdd3

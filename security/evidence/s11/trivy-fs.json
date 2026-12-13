@@ -1,0 +1,119 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a25c8a-433f-78c8-ae5a-e0703d6fb803",
+  "CreatedAt": "2026-12-09T23:41:34.7835755+03:00",
+  "ArtifactName": ".",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "go.mod",
+      "Class": "lang-pkgs",
+      "Type": "gomod",
+      "Packages": [
+        {
+          "ID": "github.com/M0s1ck/event-flow",
+          "Name": "github.com/M0s1ck/event-flow",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/m0s1ck/event-flow",
+            "UID": "d6404a522c39119c"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "github.com/go-chi/chi/v5@v5.3.2",
+            "github.com/lib/pq@v1.10.9"
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/go-chi/chi/v5@v5.3.2",
+          "Name": "github.com/go-chi/chi/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-chi/chi/v5@v5.3.2",
+            "UID": "fc674a23d128b334"
+          },
+          "Version": "v5.3.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/lib/pq@v1.10.9",
+          "Name": "github.com/lib/pq",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/lib/pq@v1.10.9",
+            "UID": "a12e7dc205d5522d"
+          },
+          "Version": "v1.10.9",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "AnalyzedBy": "gomod"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-114437",
+          "VendorIDs": [
+            "GHSA-j6qf-3m9c-vwj3"
+          ],
+          "PkgID": "github.com/go-chi/chi/v5@v5.3.2",
+          "PkgName": "github.com/go-chi/chi/v5",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/github.com/go-chi/chi/v5@v5.3.2",
+            "UID": "fc674a23d128b334"
+          },
+          "InstalledVersion": "v5.3.2",
+          "FixedVersion": "5.4.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114437",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Go",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Ago"
+          },
+          "Fingerprint": "sha256:f9f6a99177df84371db84fc7b1122b31489759ab299dbc1f4b1c120429b31e52",
+          "Title": "github.com/go-chi/chi: chi: client IP spoofing via unverified direct connection in ClientIPFromXFF middleware",
+          "Description": "In the Golang Chi web framework, the ClientIPFromXFF middleware skips any X-Forwarded-For entry in a configured trusted CIDR but never verifies that the direct TCP peer in http.Request.RemoteAddr belongs to that CIDR. A client that can reach the Go server directly can therefore append a trusted-looking proxy address and choose the client IP returned by middleware.GetClientIP.\n\nThis issue affects chi before 5.4.0.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-348"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2,
+            "redhat": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+              "V3Score": 4.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+              "V3Score": 4.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-114437",
+            "https://github.com/go-chi/chi",
+            "https://github.com/go-chi/chi/commit/7f9b7448f51d28804fac98c0a17bc2a7cec1079f",
+            "https://github.com/go-chi/chi/pull/1214",
+            "https://github.com/go-chi/chi/releases/tag/v5.4.0",
+            "https://github.com/go-chi/chi/security/advisories/GHSA-j6qf-3m9c-vwj3",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-114437",
+            "https://www.cve.org/CVERecord?id=CVE-2026-114437",
+            "https://www.tenable.com/security/research/tra-2026-66"
+          ],
+          "PublishedDate": "2026-10-21T14:17:14.69Z",
+          "LastModifiedDate": "2026-10-21T18:17:27.563Z"
+        }
+      ]
+    }
+  ]
+}

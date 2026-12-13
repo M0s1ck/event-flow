@@ -1,0 +1,15 @@
+ACTIONABLE HIGH CVE-2026-111943 stdlib v1.26.4 -> 1.26.10, 1.27.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-33818 stdlib v1.26.4 -> 1.25.13, 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-39821 stdlib v1.26.4 -> 1.25.13, 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-39822 stdlib v1.26.4 -> 1.25.12, 1.26.5, 1.27.0-rc.2 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-46600 stdlib v1.26.4 -> 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-56853 stdlib v1.26.4 -> 1.25.13, 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-56858 stdlib v1.26.4 -> 1.25.13, 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-56859 stdlib v1.26.4 -> 1.25.13, 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-56860 stdlib v1.26.4 -> 1.25.13, 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-56862 stdlib v1.26.4 -> 1.25.13, 1.26.6, 1.27.0-rc.3 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-78667 stdlib v1.26.4 -> 1.26.9, 1.27.2 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-78669 stdlib v1.26.4 -> 1.26.9, 1.27.2 (trivy-image-before.json:server)
+ACTIONABLE HIGH CVE-2026-97031 stdlib v1.26.4 -> 1.26.9, 1.27.2 (trivy-image-before.json:server)
+Upgrade the affected components or record a justified decision.
+Scanned reports: 2; vulnerabilities: 37 (HIGH=13, LOW=1, MEDIUM=13, UNKNOWN=10).
