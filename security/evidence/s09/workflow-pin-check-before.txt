@@ -1,0 +1,2 @@
+UNPINNED .github\workflows\ci.yaml:36: actions/checkout@v7
+Pin every external action to a full commit SHA, e.g. 'uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'.

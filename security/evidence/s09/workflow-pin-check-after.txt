@@ -1,0 +1,1 @@
+All external GitHub Actions references are pinned to 40-character commit SHAs.

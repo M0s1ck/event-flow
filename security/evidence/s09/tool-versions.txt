@@ -1,0 +1,10 @@
+﻿Project commit: 3d26ed0f04c542291e1c1c8d41fa8eaa99ce8eb3
+Scanned branch: dev/sem9
+Scan date: 2026-12-09 (local, Europe/Moscow)
+Semgrep: 1.175.0 (semgrep/semgrep@sha256:b94b53d02fd4a022f9eac4e2af1380f5c3c4c21400e79d3336bdff1d1db5e796)
+Semgrep local config: security/semgrep/s09-rules.yml sha256=d029dba8cab3d809ab520301eb5c8b96d3889024d3b1943f7090df42816c140e
+Semgrep registry packs (supplementary): p/default, p/supply-chain, p/secrets; p/gosec, p/golang, p/owasp-top-ten, p/cwe-top-25, p/security-audit
+Gitleaks: 8.30.1
+Go: go version go1.26.12 windows/amd64 (project go.mod: go 1.26; CI uses 1.26.4)
+Docker: 25.0.3 / linux
+OS: Windows, PowerShell 5.1
