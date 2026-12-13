@@ -1,0 +1,5 @@
+anon: 21 requests, 5 ZAP alerts
+organizer: 5 requests, 0 ZAP alerts
+other-organizer: 2 requests, 0 ZAP alerts
+participant: 14 requests, 0 ZAP alerts
+S12 DAST completed; reports: /home/senya/code/hse/rbpo/event-flow/artifacts/s13/one-compose/dast

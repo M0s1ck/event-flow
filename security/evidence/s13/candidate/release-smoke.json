@@ -1,0 +1,57 @@
+{
+  "image_id": "sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e",
+  "observations": [
+    {
+      "path": "/health",
+      "status": 200,
+      "expected": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Content-Type-Options": "nosniff",
+        "Date": "Sun, 13 Dec 2026 17:27:34 GMT",
+        "Content-Length": "26",
+        "Connection": "close"
+      },
+      "body": "{\"db\":\"ok\",\"status\":\"ok\"}\n"
+    },
+    {
+      "path": "/swagger",
+      "status": 404,
+      "expected": 404,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "Date": "Sun, 13 Dec 2026 17:27:34 GMT",
+        "Content-Length": "19",
+        "Connection": "close"
+      },
+      "body": "404 page not found\n"
+    },
+    {
+      "path": "/swagger/",
+      "status": 404,
+      "expected": 404,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "Date": "Sun, 13 Dec 2026 17:27:34 GMT",
+        "Content-Length": "19",
+        "Connection": "close"
+      },
+      "body": "404 page not found\n"
+    },
+    {
+      "path": "/swagger/openapi.yaml",
+      "status": 404,
+      "expected": 404,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "Date": "Sun, 13 Dec 2026 17:27:34 GMT",
+        "Content-Length": "19",
+        "Connection": "close"
+      },
+      "body": "404 page not found\n"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+ Image event-flow:ek3-candidate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 537B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 506B 0.1s done
+#2 DONE 0.9s
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#3 DONE 1.2s
+
+#4 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d
+#4 ...
+
+#5 [auth] library/golang:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d
+#4 DONE 34.7s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 95B 0.0s done
+#6 DONE 0.2s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#8 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#8 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.6s done
+#8 DONE 0.7s
+
+#9 [build 1/6] FROM docker.io/library/golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d
+#9 resolve docker.io/library/golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d 0.6s done
+#9 DONE 0.6s
+
+#7 [internal] load build context
+#7 transferring context: 102.74kB 0.0s done
+#7 DONE 0.2s
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/6] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [build 4/6] RUN go mod download
+#12 CACHED
+
+#13 [build 5/6] COPY . .
+#13 DONE 2.1s
+
+#14 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#14 DONE 27.8s
+
+#15 [stage-1 2/2] COPY --from=build /out/server /server
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:61a8300e2a0722558a3182a62b4d35512e897f4dd6133060db91899bc4264b43 0.0s done
+#16 exporting config sha256:613f7654d79909d84fd867ec2455a5488f94b495c389df994e85ce6db841a6aa 0.1s done
+#16 exporting attestation manifest sha256:2880201d5d320ca885a6811a0c1a6baa751024b8419b3f21e82dca0ec0d5b346
+#16 exporting attestation manifest sha256:2880201d5d320ca885a6811a0c1a6baa751024b8419b3f21e82dca0ec0d5b346 0.4s done
+#16 exporting manifest list sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e
+#16 exporting manifest list sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e 0.2s done
+#16 naming to docker.io/library/event-flow:ek3-candidate
+#16 naming to docker.io/library/event-flow:ek3-candidate 0.0s done
+#16 unpacking to docker.io/library/event-flow:ek3-candidate 0.1s done
+#16 DONE 1.3s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image event-flow:ek3-candidate Built 
+ Network eventflow-s12-after_dast Creating 
+ Network eventflow-s12-after_dast Created 
+ Container eventflow-s12-after-zap-1 Creating 
+ Container eventflow-s12-after-db-1 Creating 
+ Container eventflow-s12-after-db-1 Created 
+ Container eventflow-s12-after-app-1 Creating 
+ Container eventflow-s12-after-zap-1 Created 
+ Container eventflow-s12-after-app-1 Created 
+ Container eventflow-s12-after-zap-1 Starting 
+ Container eventflow-s12-after-db-1 Starting 
+ Container eventflow-s12-after-zap-1 Started 
+ Container eventflow-s12-after-db-1 Started 
+ Container eventflow-s12-after-db-1 Waiting 
+ Container eventflow-s12-after-db-1 Healthy 
+ Container eventflow-s12-after-app-1 Starting 
+ Container eventflow-s12-after-app-1 Started 

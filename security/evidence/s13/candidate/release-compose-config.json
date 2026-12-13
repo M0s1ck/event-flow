@@ -1,0 +1,87 @@
+{
+  "name": "eventflow-s13-smoke",
+  "networks": {
+    "default": {
+      "name": "eventflow-s13-smoke_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "app": {
+      "build": {
+        "context": "/home/senya/code/hse/rbpo/event-flow",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "depends_on": {
+        "db": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "DATABASE_URL": "postgres://eventflow:eventflow@db:5432/eventflow?sslmode=disable",
+        "HTTP_ADDR": ":8080",
+        "SWAGGER_ENABLED": "false"
+      },
+      "image": "event-flow:ek3-candidate",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "18083",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "db": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "eventflow",
+        "POSTGRES_PASSWORD": "eventflow",
+        "POSTGRES_USER": "eventflow"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U eventflow -d eventflow"
+        ],
+        "timeout": "3s",
+        "interval": "2s",
+        "retries": 15
+      },
+      "image": "postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 5432,
+          "published": "15435",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "db-data",
+          "target": "/var/lib/postgresql/data",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "db-data": {
+      "name": "eventflow-s13-smoke_db-data"
+    }
+  }
+}

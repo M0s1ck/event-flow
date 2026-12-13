@@ -1,0 +1,21 @@
+{
+  "checked_commit": "0bb6dd18669d1467177e8c7f0a7ce3b10358bb46",
+  "git_status": "",
+  "started_at": "2026-12-13T15:59:19.149053+00:00",
+  "argv": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=3m",
+    "-v",
+    "./internal/api",
+    "-run",
+    "TestConcurrentRegistrationsIntegration|TestCancellationRegistrationLockOrderIntegration|TestLogin.*Integration"
+  ],
+  "scope": "S12 handlers with regression tests from the first S13 commit; no security fixes yet",
+  "exit_code": 1,
+  "finished_at": "2026-12-13T15:59:28.392596+00:00",
+  "sha256": {
+    "tests.log": "e55dfded0a988eeabe48bb2907e42046644fc24e203aa4af7882370378e0b995"
+  }
+}

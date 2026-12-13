@@ -1,0 +1,70 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a2706f-f110-7999-85a1-9f67bdce9719",
+  "CreatedAt": "2026-12-13T20:25:14.12863065+03:00",
+  "ArtifactID": "sha256:d4a485f428a800e15edf9213d53aed0742a55283a3595a294e303fa822a81ff2",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "git@github.com:M0s1ck/event-flow.git",
+    "Branch": "dev/sem13",
+    "Commit": "2e77bf5fce56cd39065f2e9778cfb834aca41d1a",
+    "CommitMsg": "S13: fix transactional races and restrict the release configuration",
+    "Author": "M0s1ck \u003csenyamoskin@gmail.com\u003e",
+    "Committer": "M0s1ck \u003csenyamoskin@gmail.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "go.mod",
+      "Class": "lang-pkgs",
+      "Type": "gomod",
+      "Packages": [
+        {
+          "ID": "github.com/M0s1ck/event-flow",
+          "Name": "github.com/M0s1ck/event-flow",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/m0s1ck/event-flow",
+            "UID": "ed177bbdde25ca2d"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "github.com/go-chi/chi/v5@v5.4.0",
+            "github.com/lib/pq@v1.10.9"
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/go-chi/chi/v5@v5.4.0",
+          "Name": "github.com/go-chi/chi/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/go-chi/chi/v5@v5.4.0",
+            "UID": "f10bb879cfe4f764"
+          },
+          "Version": "v5.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/lib/pq@v1.10.9",
+          "Name": "github.com/lib/pq",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/lib/pq@v1.10.9",
+            "UID": "a12e7dc205d5522d"
+          },
+          "Version": "v1.10.9",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "AnalyzedBy": "gomod"
+        }
+      ]
+    }
+  ]
+}

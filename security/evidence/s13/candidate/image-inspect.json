@@ -1,0 +1,69 @@
+[
+    {
+        "Id": "sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e",
+        "RepoTags": [
+            "event-flow:ek3-candidate"
+        ],
+        "RepoDigests": [
+            "event-flow@sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-13T19:09:36.726526268+03:00",
+        "Config": {
+            "User": "nonroot:nonroot",
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "Entrypoint": [
+                "/server"
+            ],
+            "WorkingDir": "/home/nonroot",
+            "Labels": {
+                "com.docker.compose.project": "eventflow-s12-after",
+                "com.docker.compose.service": "app",
+                "com.docker.compose.version": "5.1.4"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 4332250,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:7223ea1323e8c1159ec17f07d35acc27bdd1cc2bc3ed425b44ef21dac9915db0",
+                "sha256:8fa10c0194df9b7c054c90dbe482585f768a54428fc90a5b78a0066a123b1bba",
+                "sha256:35b5ba6e08cdd034b8d1920f9c7203e5d66f258e1915f164a01de0af14f34710",
+                "sha256:114dde0fefebbca13165d0da9c500a66190e497a82a53dcaabc3172d630be1e9",
+                "sha256:4d049f83d9cf21d1f5cc0e11deaf36df02790d0e60c1a3829538fb4b61685368",
+                "sha256:af5aa97ebe6ce1604747ec1e21af7136ded391bcabe4acef882e718a87c86bcc",
+                "sha256:6f1cdceb6a3146f0ccb986521156bef8a422cdbb0863396f7f751f575ba308f4",
+                "sha256:bd3cdfae1d3fdd83a2231d608969b38b82349777c2fff9a7c12d54f8ac5c9b38",
+                "sha256:4cde6b0bb6f50a5f255eef7b2a42162c661cf776b803225dcac9a659e396bb6b",
+                "sha256:ad51d0769d16ba578106a177987dfe3d2e02c1668c852b795b2f6b024068242a",
+                "sha256:6e7fbcf090d09b73a4aa85f9dce690d0ace73877c150b7c56955487b6e7a822a",
+                "sha256:5904c32f457c96a16c8c68f5ccdf518c8138cd9e5971de9ce6d564fc481af222",
+                "sha256:4fff93990d10f9290571e5042bad0e7d33fd7f2d0c6bc476b433bf7214eeeb1f"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-13T17:26:28.190724145Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "fv69i3o02zabpfu6enq68ms2u",
+                    "CreatedAt": "2026-12-13T20:26:28.363805375+03:00"
+                }
+            ]
+        }
+    }
+]

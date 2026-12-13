@@ -1,0 +1,565 @@
+{
+  "checked_commit": "2e77bf5fce56cd39065f2e9778cfb834aca41d1a",
+  "source_tree": "02d04f1f50407fe09a2936cbc907fc5777273484",
+  "started_at": "2026-12-13T17:21:29.215645+00:00",
+  "completed": true,
+  "commands": [
+    {
+      "name": "go-version",
+      "argv": [
+        "go",
+        "version"
+      ],
+      "started_at": "2026-12-13T17:21:29.224415+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:29.339377+00:00"
+    },
+    {
+      "name": "syft-version",
+      "argv": [
+        "syft",
+        "version"
+      ],
+      "started_at": "2026-12-13T17:21:29.339427+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:29.504186+00:00"
+    },
+    {
+      "name": "trivy-version",
+      "argv": [
+        "trivy",
+        "--version"
+      ],
+      "started_at": "2026-12-13T17:21:29.504239+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:29.618980+00:00"
+    },
+    {
+      "name": "gitleaks-version",
+      "argv": [
+        "gitleaks",
+        "version"
+      ],
+      "started_at": "2026-12-13T17:21:29.619036+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:30.036864+00:00"
+    },
+    {
+      "name": "docker-version",
+      "argv": [
+        "docker",
+        "version",
+        "--format",
+        "{{.Server.Version}}"
+      ],
+      "started_at": "2026-12-13T17:21:30.036912+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:30.151662+00:00"
+    },
+    {
+      "name": "compose-version",
+      "argv": [
+        "docker",
+        "compose",
+        "version",
+        "--short"
+      ],
+      "started_at": "2026-12-13T17:21:30.151729+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:30.316717+00:00"
+    },
+    {
+      "name": "workflow-pins",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/check_workflow_pins.py"
+      ],
+      "started_at": "2026-12-13T17:21:30.317087+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:30.349482+00:00"
+    },
+    {
+      "name": "python-tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_at": "2026-12-13T17:21:30.349559+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:30.514846+00:00"
+    },
+    {
+      "name": "postgres-up",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "eventflow-s13-tests",
+        "-f",
+        "docker-compose.test.yml",
+        "up",
+        "-d",
+        "--wait"
+      ],
+      "started_at": "2026-12-13T17:21:30.514894+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:39.447677+00:00"
+    },
+    {
+      "name": "postgres-version",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "eventflow-s13-tests",
+        "-f",
+        "docker-compose.test.yml",
+        "exec",
+        "-T",
+        "test-db",
+        "psql",
+        "-U",
+        "eventflow_test",
+        "-d",
+        "eventflow_test",
+        "-Atc",
+        "SELECT version()"
+      ],
+      "started_at": "2026-12-13T17:21:39.447730+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:39.613083+00:00"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "go",
+        "build",
+        "-o",
+        "build/server",
+        "./cmd/server"
+      ],
+      "started_at": "2026-12-13T17:21:39.613133+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:40.430258+00:00"
+    },
+    {
+      "name": "vet",
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "started_at": "2026-12-13T17:21:40.430300+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:21:40.594870+00:00"
+    },
+    {
+      "name": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=5m",
+        "-v",
+        "./..."
+      ],
+      "started_at": "2026-12-13T17:21:40.595046+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:24:15.416307+00:00"
+    },
+    {
+      "name": "semgrep",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "-e",
+        "SEMGREP_ENABLE_VERSION_CHECK=0",
+        "-e",
+        "SEMGREP_SEND_METRICS=off",
+        "-v",
+        "<repo>:/src:ro",
+        "-w",
+        "/src",
+        "semgrep/semgrep@sha256:b94b53d02fd4a022f9eac4e2af1380f5c3c4c21400e79d3336bdff1d1db5e796",
+        "semgrep",
+        "scan",
+        "--config",
+        "security/semgrep/s09-rules.yml",
+        "--config",
+        "security/semgrep/s13-rules.yml",
+        "--exclude",
+        "artifacts",
+        "--exclude",
+        "security/evidence",
+        "--exclude",
+        "security/semgrep",
+        "--exclude",
+        "build",
+        "--json",
+        "--metrics",
+        "off",
+        "--disable-version-check",
+        "--jobs",
+        "2"
+      ],
+      "started_at": "2026-12-13T17:24:15.416924+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:24:35.273957+00:00"
+    },
+    {
+      "name": "gitleaks-history",
+      "argv": [
+        "gitleaks",
+        "git",
+        ".",
+        "--log-opts",
+        "2e77bf5fce56cd39065f2e9778cfb834aca41d1a",
+        "--redact",
+        "--report-format",
+        "json",
+        "--report-path",
+        "<repo>/artifacts/s13/one-compose/gitleaks-history.json"
+      ],
+      "started_at": "2026-12-13T17:24:35.274166+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:24:36.994276+00:00"
+    },
+    {
+      "name": "gitleaks-tree",
+      "argv": [
+        "gitleaks",
+        "dir",
+        "<candidate-tree>",
+        "--redact",
+        "--report-format",
+        "json",
+        "--report-path",
+        "<repo>/artifacts/s13/one-compose/gitleaks-tree.json"
+      ],
+      "started_at": "2026-12-13T17:24:37.033361+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:24:38.100016+00:00"
+    },
+    {
+      "name": "source-sbom",
+      "argv": [
+        "syft",
+        "dir:.",
+        "--exclude",
+        "./.git/**",
+        "--exclude",
+        "./artifacts/**",
+        "--exclude",
+        "./security/evidence/**",
+        "--exclude",
+        "./build/**",
+        "--source-name",
+        "event-flow",
+        "--source-version",
+        "2e77bf5fce56cd39065f2e9778cfb834aca41d1a",
+        "-o",
+        "cyclonedx-json"
+      ],
+      "started_at": "2026-12-13T17:24:38.103554+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:24:55.963774+00:00"
+    },
+    {
+      "name": "trivy-db",
+      "argv": [
+        "trivy",
+        "image",
+        "--cache-dir",
+        "<trivy-cache>",
+        "--download-db-only",
+        "--no-progress"
+      ],
+      "started_at": "2026-12-13T17:24:55.963844+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:24:56.078300+00:00"
+    },
+    {
+      "name": "sca",
+      "argv": [
+        "trivy",
+        "fs",
+        "--cache-dir",
+        "<trivy-cache>",
+        "--skip-db-update",
+        "--scanners",
+        "vuln",
+        "--skip-dirs",
+        ".git",
+        "--skip-dirs",
+        "artifacts",
+        "--skip-dirs",
+        "security/evidence",
+        "--skip-dirs",
+        "build",
+        "--format",
+        "json",
+        "--output",
+        "<repo>/artifacts/s13/one-compose/sca.json",
+        "."
+      ],
+      "started_at": "2026-12-13T17:25:12.036892+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:25:14.157427+00:00"
+    },
+    {
+      "name": "dast",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/collect_dast.py",
+        "--stage",
+        "after",
+        "--expect-fixed",
+        "--output",
+        "<repo>/artifacts/s13/one-compose/dast"
+      ],
+      "started_at": "2026-12-13T17:25:14.157534+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:27:23.671248+00:00"
+    },
+    {
+      "name": "release-compose-config",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "eventflow-s13-smoke",
+        "-f",
+        "docker-compose.yml",
+        "config",
+        "--format",
+        "json"
+      ],
+      "started_at": "2026-12-13T17:27:23.672538+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:27:23.787400+00:00"
+    },
+    {
+      "name": "release-up",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "eventflow-s13-smoke",
+        "-f",
+        "docker-compose.yml",
+        "up",
+        "-d",
+        "--no-build",
+        "--wait"
+      ],
+      "started_at": "2026-12-13T17:27:23.787623+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:27:34.222988+00:00"
+    },
+    {
+      "name": "release-container",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "eventflow-s13-smoke",
+        "-f",
+        "docker-compose.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "started_at": "2026-12-13T17:27:34.223055+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:27:34.387977+00:00"
+    },
+    {
+      "name": "image-inspect",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e"
+      ],
+      "started_at": "2026-12-13T17:27:34.533507+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:27:34.648059+00:00"
+    },
+    {
+      "name": "image-sbom",
+      "argv": [
+        "syft",
+        "docker:sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e",
+        "-o",
+        "cyclonedx-json"
+      ],
+      "started_at": "2026-12-13T17:27:34.648110+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:27:47.744097+00:00"
+    },
+    {
+      "name": "image-scan",
+      "argv": [
+        "trivy",
+        "image",
+        "--image-src",
+        "docker",
+        "--cache-dir",
+        "<trivy-cache>",
+        "--skip-db-update",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "<repo>/artifacts/s13/one-compose/image-scan.json",
+        "sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e"
+      ],
+      "started_at": "2026-12-13T17:27:47.744179+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:27:47.959006+00:00"
+    },
+    {
+      "name": "supply-chain-gate",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/check_supply_chain.py",
+        "<repo>/artifacts/s13/one-compose/sca.json",
+        "<repo>/artifacts/s13/one-compose/image-scan.json"
+      ],
+      "started_at": "2026-12-13T17:28:18.930046+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:28:19.044550+00:00"
+    },
+    {
+      "name": "release-down",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "eventflow-s13-smoke",
+        "-f",
+        "docker-compose.yml",
+        "down",
+        "--volumes",
+        "--remove-orphans"
+      ],
+      "started_at": "2026-12-13T17:28:19.167241+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:28:26.898511+00:00"
+    },
+    {
+      "name": "postgres-down",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "eventflow-s13-tests",
+        "-f",
+        "docker-compose.test.yml",
+        "down",
+        "--volumes",
+        "--remove-orphans"
+      ],
+      "started_at": "2026-12-13T17:28:26.898576+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-13T17:28:29.418231+00:00"
+    }
+  ],
+  "scope": "local synthetic-data candidate; Swagger disabled; no public TLS deployment",
+  "trivy_db_sha256": "b21f25ee333e74ce399b5b15cbdb556ec7e537c9e7ac11387204f1a0e70e5cf5",
+  "image_id": "sha256:2c4cf77745c2ccfc60f44109d13900872acb066a311692153c072457d324314e",
+  "smoke_port_overrides": {
+    "APP_PORT": "18083",
+    "DB_PORT": "15435"
+  },
+  "cleanup_exit_code": 0,
+  "finished_at": "2026-12-13T17:28:29.418266+00:00",
+  "sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-files.json": "d359186b9fb8f167c73d5e0549a2a9e6d03e652703ec654cc2544c94328dcf51",
+    "compose-version.log": "fe28377d8f3368b47f22993cd686428ba655bb456cbdf01dd902782fe23c8f1f",
+    "compose-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dast/anon.json": "4a3c597fdaae0b71f343d45fbe60c800414f357848c996e943e9cd9aa3645239",
+    "dast/compose-build.log": "545f7b1ee3312bb65e57942d3c741344b979508b522735b4ea4ed265c710f18f",
+    "dast/compose-config.json": "8d1836975ebaeafce0c88069b17256bb0bfbbf4ca53c0d22b7aab1f0824eb605",
+    "dast/http-observations.json": "73bc6e62185a9d72301af8d0d96759b6fc1edb7d02b8b9248416e5dc4368d9d8",
+    "dast/manual-checks.json": "c1024c739d4de373e1c8f8c680faf87313595b7fa54d0fb0af994d78e8718d74",
+    "dast/organizer.json": "3fb3b3f8289dac3c8f69ceb8e88ee1402dd25e98d531a4ba5f5a2bf0121f77d5",
+    "dast/other-organizer.json": "3fb3b3f8289dac3c8f69ceb8e88ee1402dd25e98d531a4ba5f5a2bf0121f77d5",
+    "dast/participant.json": "3fb3b3f8289dac3c8f69ceb8e88ee1402dd25e98d531a4ba5f5a2bf0121f77d5",
+    "dast.log": "b187daab9d8ba4724d97e1fcc75690abc09e9602c8490f58ee35101af0fab1cd",
+    "dast.stderr.log": "c02df837979bfdcacffb4371143cdf209bc4011429c8b47cdccbef422629c040",
+    "docker-version.log": "8368ddb4fee509adfa7a872588ff749c1402627e3522ce5b123a978f3e90e729",
+    "docker-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gitleaks-history.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "gitleaks-history.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gitleaks-history.stderr.log": "bb7ae4612d5c4e2e24dee0fe067144cee88780be69aa860ee468933b3ba4e318",
+    "gitleaks-tree.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "gitleaks-tree.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gitleaks-tree.stderr.log": "d7e5587523eb04d1186303633ff5ddff8a2448072a57e669d5c8275a5cb41d30",
+    "gitleaks-version.log": "c9fd9ccb6682c54b5fcb0363757b6c6873564e7c067f70b3b5581b611528b9f4",
+    "gitleaks-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go-version.log": "981b00abff6710e33508e4946f7317133848d4ac4cd70de8895ae038b6b924ae",
+    "go-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image-inspect.json": "56b348a6512d5638648ee02ba9408a99f400c0e81e5192bd446b97fc2282572a",
+    "image-inspect.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image-sbom.json": "ca19ec6adf13347fd1ddda558bbef13f4a70075076ae84bb2cefbd37dfac8c52",
+    "image-sbom.stderr.log": "267887c0227544500e1bcd032356b3745e30b6dda7cc0321cb6fe0c5fc5d2294",
+    "image-scan.json": "edf0a80ea6d0bc661743e75b08e10043c1817cd864930b389e5b8afbc797b22b",
+    "image-scan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image-scan.stderr.log": "d26b183b084afe08e7a711a0f721cea5d54813623aae61e2312f9d74aa177fb3",
+    "postgres-down.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "postgres-down.stderr.log": "2dca45b263034e3d6ce9546d99364aa17639337ffb7c40e4ad6a34f2fd7ef577",
+    "postgres-up.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "postgres-up.stderr.log": "394ad194e45d0313ef55c03e0c36ff003216ab2ff3cabb3df9b2bcea8ac9f0c6",
+    "postgres-version.log": "8ef08a2cf046548111d057decb3863d8b2d7ecfeadcfa8ff0063adc26bd056b3",
+    "postgres-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-tests.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-tests.stderr.log": "5c3c218e5defaf888730e87b0ee3388a0c2b696162f73488328942edea8ad375",
+    "release-compose-config.json": "a145b8eba9bcf3c56c62584fbcbedf1e975f01203e855bb99c8083b4c0358088",
+    "release-compose-config.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-container.log": "96725c7832536e09e6330c8ec84727836499dab8ae53d7a229a56c140173b369",
+    "release-container.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-down.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-down.stderr.log": "932c610b72ea24d5a4589bc61dbce97299169778cd967ce7a00993d96ce26919",
+    "release-smoke.json": "317f8309dc867c534e553d48128ca7b413544a4f2ed9219fa125026281136fa7",
+    "release-up.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-up.stderr.log": "14518ed3387acf910fb85c6169cdf1cb5326bdeadf200bf75ad9c797210f7865",
+    "sca.json": "1d5cb8f99ff20726417b890351b10cc88f07d8493207a66ccc7abcbc33d6ea08",
+    "sca.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sca.stderr.log": "1a869d9312c61e2e06f418c76dd9bbb8e4eade47071bf08ca672245402cae39f",
+    "semgrep.json": "724b23d3c49a979f9f340d70780e9368390cd89bad46c84621c82a52b61d124d",
+    "semgrep.stderr.log": "7f10be0eede426117841dd08aa9d194272e10eadcec2f84e3d6bce075941a748",
+    "source-sbom.json": "50235a806de292d757c8cecbd68f9ccf9517825a133e0be70e8e8a8b07f29a67",
+    "source-sbom.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supply-chain-gate.log": "96e34ca92462f7ee5f2659ed9b29c401b18fa978d98d40ab61c3f2e96cdbb201",
+    "supply-chain-gate.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "syft-version.log": "df19b067e93706011e990764bd484f7a37c4a9444db21b4a25c5b2d744a5c44f",
+    "syft-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests.log": "8ab7e6537a9b2bcc1c400d3aa19999687f82065b72e199ae0de519c5e5857b2c",
+    "tests.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trivy-db-metadata.json": "e223b91db2a3ca00230f5301615549a3c18f7a7f0740e7771a4bbba88d6f6252",
+    "trivy-db.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trivy-db.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trivy-version.log": "13b9af18ad5820c1fcfef7cf01b67ea74239fe905c0571822df31e88c16aabc9",
+    "trivy-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vet.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workflow-pins.log": "2e67cde0260752bfce4431a98663b46439c1e54d0310b83503d3f7ec91dd239b",
+    "workflow-pins.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dast/run-info.json": "955fc2de9bc8acf3d5a2a9d1d25ee7218aa6b01c545f3b0c7d363a2d12b137e8"
+  }
+}
