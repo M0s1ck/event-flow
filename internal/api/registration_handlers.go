@@ -131,6 +131,24 @@ func (s *Server) handleCancelRegistration(w http.ResponseWriter, r *http.Request
 	defer tx.Rollback()
 
 	var eventID int64
+	// D-03: как при записи, сначала блокируем events, затем registrations.
+	// Обратный порядок давал deadlock при одновременных отмене и записи.
+	// Предварительное чтение не меняет состояние; UPDATE ниже снова проверяет
+	// владельца и активный статус после получения блокировки мероприятия.
+	err = tx.QueryRowContext(ctx, `SELECT event_id FROM registrations
+		WHERE id=$1 AND person_id=$2 AND status='active'`, regID, userFrom(r).ID).Scan(&eventID)
+	if errors.Is(err, sql.ErrNoRows) {
+		writeError(w, http.StatusNotFound, "not found")
+		return
+	}
+	if err != nil {
+		internalError(w, err)
+		return
+	}
+	if err := tx.QueryRowContext(ctx, `SELECT id FROM events WHERE id=$1 FOR UPDATE`, eventID).Scan(&eventID); err != nil {
+		internalError(w, err)
+		return
+	}
 	err = tx.QueryRowContext(ctx, `
 		UPDATE registrations SET status = 'cancelled', cancelled_at = now()
 		WHERE id = $1 AND person_id = $2 AND status = 'active'

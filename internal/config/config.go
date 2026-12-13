@@ -70,7 +70,7 @@ func Load() (Config, error) {
 			LockoutDuration: l.dur("AUTH_LOCKOUT_DURATION", 15*time.Minute),
 		},
 		Swagger: Swagger{
-			Enabled: l.bool("SWAGGER_ENABLED", true),
+			Enabled: l.bool("SWAGGER_ENABLED", false),
 		},
 	}
 	if err := errors.Join(l.errs...); err != nil {

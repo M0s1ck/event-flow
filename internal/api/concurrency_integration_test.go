@@ -3,12 +3,15 @@ package api
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/lib/pq"
 )
 
 // Принудительно задаём порядок: регистрация ждёт строку events, затем отмена.
@@ -107,7 +110,7 @@ func waitForEventLock(t *testing.T, ctx context.Context, db *sql.DB, blocker, wa
 func TestConcurrentRegistrationsIntegration(t *testing.T) {
 	s, db := newDataTestServer(t)
 	_, owner := createDataTestUser(t, s, "concurrency-owner", "s13-training-password", RoleOrganizer)
-	_, alice := createDataTestUser(t, s, "concurrency-alice", "s13-training-password", RoleParticipant)
+	aliceID, alice := createDataTestUser(t, s, "concurrency-alice", "s13-training-password", RoleParticipant)
 	_, bob := createDataTestUser(t, s, "concurrency-bob", "s13-training-password", RoleParticipant)
 	httpServer := httptest.NewServer(s)
 	defer httpServer.Close()
@@ -181,6 +184,25 @@ func TestConcurrentRegistrationsIntegration(t *testing.T) {
 			assertSeatInvariant(t, db, event, 2-counts[201], counts[201])
 		}
 		t.Log("20 rounds x 12 requests: cancellation and re-registration preserve counters without 500/deadlock")
+	})
+
+	t.Run("database constraints reject invalid state", func(t *testing.T) {
+		event := createConcurrencyTestEvent(t, s, owner, "Database constraints", 2)
+		registerAccessTestParticipant(t, s, event, alice)
+		for _, invalid := range []int{-1, 3} {
+			_, err := db.Exec(`UPDATE events SET free_seats=$2 WHERE id=$1`, event, invalid)
+			var problem *pq.Error
+			if !errors.As(err, &problem) || problem.Code != "23514" || problem.Constraint != "free_seats_range" {
+				t.Fatalf("free_seats=%d: want free_seats_range check violation, got %v", invalid, err)
+			}
+		}
+		_, err := db.Exec(`INSERT INTO registrations(event_id,person_id,status) VALUES($1,$2,'active')`, event, aliceID)
+		var problem *pq.Error
+		if !errors.As(err, &problem) || problem.Code != "23505" || problem.Constraint != "registrations_one_active_idx" {
+			t.Fatalf("duplicate active registration: want unique index violation, got %v", err)
+		}
+		assertSeatInvariant(t, db, event, 1, 1)
+		t.Log("negative/over-capacity counters and duplicate active registration rejected by named PostgreSQL constraints; state unchanged")
 	})
 }
 

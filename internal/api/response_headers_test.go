@@ -43,3 +43,34 @@ func TestResponsesPreventMIMESniffing(t *testing.T) {
 		})
 	}
 }
+
+// F-10: проверяем фактическую маршрутизацию с конфигурацией выпуска,
+// включая HEAD, отсутствие редиректа и ссылок на CDN в ответе.
+func TestReleaseDisablesSwagger(t *testing.T) {
+	t.Setenv("SWAGGER_ENABLED", "")
+	cfg, err := config.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Swagger.Enabled {
+		t.Fatal("Swagger must be disabled by default")
+	}
+	s := NewServer(nil, cfg)
+	for _, method := range []string{http.MethodGet, http.MethodHead} {
+		for _, path := range []string{"/swagger", "/swagger/", "/swagger/openapi.yaml"} {
+			t.Run(method+" "+path, func(t *testing.T) {
+				w := httptest.NewRecorder()
+				s.ServeHTTP(w, httptest.NewRequest(method, path, nil))
+				if w.Code != http.StatusNotFound || w.Header().Get("Location") != "" {
+					t.Fatalf("disabled Swagger: status=%d redirect=%q", w.Code, w.Header().Get("Location"))
+				}
+				if strings.Contains(w.Body.String(), "unpkg.com") || strings.Contains(w.Body.String(), "SwaggerUIBundle") {
+					t.Fatal("disabled Swagger returned external executable resources")
+				}
+				if w.Header().Get("X-Content-Type-Options") != "nosniff" {
+					t.Fatal("disabled Swagger response lost nosniff")
+				}
+			})
+		}
+	}
+}

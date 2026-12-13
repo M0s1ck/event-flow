@@ -7,9 +7,63 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
+
+func TestConcurrentLoginFailuresIntegration(t *testing.T) {
+	s, db := newDataTestServer(t)
+	id, _ := createDataTestUser(t, s, "parallel-lockout", "s13-training-password", RoleParticipant)
+	server := httptest.NewServer(s)
+	defer server.Close()
+	client := &http.Client{Timeout: 30 * time.Second}
+	defer client.CloseIdleConnections()
+	start := make(chan struct{})
+	results := make(chan int, 5)
+	errors := make(chan error, 5)
+	var ready sync.WaitGroup
+	ready.Add(5)
+	for i := 0; i < 5; i++ {
+		go func() {
+			ready.Done()
+			<-start
+			response, err := client.Post(server.URL+"/auth/login", "application/json",
+				strings.NewReader(`{"login":"parallel-lockout","password":"wrong-password"}`))
+			if err != nil {
+				errors <- err
+				return
+			}
+			response.Body.Close()
+			results <- response.StatusCode
+		}()
+	}
+	ready.Wait()
+	close(start)
+	for i := 0; i < 5; i++ {
+		select {
+		case status := <-results:
+			if status != 401 {
+				t.Errorf("parallel incorrect password: HTTP %d, want 401", status)
+			}
+		case err := <-errors:
+			t.Error(err)
+		}
+	}
+	dataRequest(t, s, http.MethodPost, "/auth/login", "", map[string]string{
+		"login": "parallel-lockout", "password": "s13-training-password",
+	}, http.StatusTooManyRequests)
+	var sessions int
+	var locked bool
+	if err := db.QueryRow(`SELECT (SELECT count(*) FROM sessions WHERE person_id=$1),
+		locked_until > now() FROM persons WHERE id=$1`, id).Scan(&sessions, &locked); err != nil {
+		t.Fatal(err)
+	}
+	if sessions != 1 || !locked {
+		t.Fatalf("parallel failures: sessions=%d locked=%v", sessions, locked)
+	}
+	t.Log("five concurrent incorrect passwords create a lockout; correct password returns 429 without a new session")
+}
 
 // T-08 -> SR-10 -> D-01: отказ проверяем вместе с отсутствием новой сессии.
 func TestLoginLockoutIntegration(t *testing.T) {
