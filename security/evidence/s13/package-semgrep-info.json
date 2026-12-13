@@ -1,8 +1,8 @@
 {
-  "recorded_at": "2026-12-13T19:28:02.055924+00:00",
+  "recorded_at": "2026-12-13T20:02:21.448124+00:00",
   "verified_code_commit": "2e77bf5fce56cd39065f2e9778cfb834aca41d1a",
   "semgrep_image": "semgrep/semgrep@sha256:b94b53d02fd4a022f9eac4e2af1380f5c3c4c21400e79d3336bdff1d1db5e796",
-  "report_sha256": "08ae578f477bed26d68371b258b0bcecc8badaa699a2296e9c1cae0c3ceac105",
+  "report_sha256": "368cbe48683fb0f05b059dc9cd4543f847a638477283b06879efd37700f723ae",
   "scanned_files": 39,
   "findings": 2,
   "errors": 0,
@@ -33,7 +33,7 @@
     },
     {
       "path": "CONTRIBUTIONS.md",
-      "sha256": "8cbcae0d56ea041b6bde79161d9ee8fb87f7b319974d1ba46de98e004c6a5bf0"
+      "sha256": "b6a9f79682f0ec8210ace0b2d239c9b67dda54cda216264350fd108058ddf279"
     },
     {
       "path": "DESIGN_DECISIONS.md",
@@ -45,7 +45,7 @@
     },
     {
       "path": "EVIDENCE_INDEX.md",
-      "sha256": "4094f9a5f844f1b4355e8b580fd77120eb91c355758ada40eaf9fec5b61bdee3"
+      "sha256": "6d0ae4cd5dad820a6d639f58418a79f1852415a4e08b51c2b490588a1b0a9ee7"
     },
     {
       "path": "FINDINGS_REGISTER.md",
@@ -53,7 +53,7 @@
     },
     {
       "path": "PROJECT.md",
-      "sha256": "f2f6e9d3a6ac789a50552815ff46de97e1689d4ef832ccd87da44fbc1e8cff0d"
+      "sha256": "92ee1c49e6dcf8d8d87d24eb81d6b934fc847da89a840c8855d237c9200de18a"
     },
     {
       "path": "README.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "RELEASE_DECISION.md",
-      "sha256": "76e018ba762a32e164a4410d32130209160b043906027f02eae3f1f41e1f8e80"
+      "sha256": "2c8e29cdc547baf4017608e097ee12effabab5824b23dcd64f7b42d26809b791"
     },
     {
       "path": "SECURITY_REQUIREMENTS.md",
