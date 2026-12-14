@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/M0s1ck/event-flow/internal/auth"
 )
 
 // T-06 -> SR-01 -> D-01: закрытые маршруты требуют действующую сессию.
@@ -66,7 +68,16 @@ func TestAccessRequiresSessionIntegration(t *testing.T) {
 	if len(events) != 1 || events[0].ID != event.ID || events[0].FreeSeats != event.Capacity-1 {
 		t.Fatalf("public event list lost expected data: %+v", events)
 	}
-	dataRequest(t, s, http.MethodGet, "/me", participant, nil, http.StatusOK)
+	t.Run("expired session", func(t *testing.T) {
+		dataRequest(t, s, http.MethodGet, "/me", participant, nil, http.StatusOK)
+		// Сессия остаётся в БД, меняется только срок действия того же токена.
+		if _, err := db.Exec(`UPDATE sessions SET expires_at = now() - interval '1 second'
+			WHERE token_hash = $1`, auth.HashToken(participant)); err != nil {
+			t.Fatal(err)
+		}
+		w := dataRequest(t, s, http.MethodGet, "/me", participant, nil, http.StatusUnauthorized)
+		assertAccessError(t, w.Body.Bytes(), "unauthorized")
+	})
 }
 
 // T-06 -> SR-03 -> D-01: личность берётся из сессии, поля тела её не заменяют.
