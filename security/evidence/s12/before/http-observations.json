@@ -1,0 +1,598 @@
+[
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:49 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 1,
+      "login": "s12-owner",
+      "name": "S12 owner",
+      "contacts": "owner@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "4",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:49 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T13:06:49.794246358Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "5",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:49 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 2,
+      "login": "s12-other",
+      "name": "S12 other",
+      "contacts": "other@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "6",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T13:06:50.099100437Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "7",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 104\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 alice",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "8",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 101\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T13:06:50.36463061Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "9",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 98\r\n\r\n",
+    "response_body": {
+      "id": 4,
+      "login": "s12-bob",
+      "name": "S12 bob",
+      "contacts": "bob@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "10",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T13:06:50.644595948Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/health",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "11",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 26\r\n\r\n",
+    "response_body": {
+      "db": "ok",
+      "status": "ok"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/events",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "12",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 205\r\n\r\n",
+    "response_body": [
+      {
+        "id": 1,
+        "title": "S12 isolated training event",
+        "description": "Synthetic data only",
+        "starts_at": "2026-12-14T13:06:50.650532Z",
+        "capacity": 3,
+        "free_seats": 1,
+        "status": "published",
+        "organizer_name": "S12 owner"
+      }
+    ]
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/events/1",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "13",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 203\r\n\r\n",
+    "response_body": {
+      "id": 1,
+      "title": "S12 isolated training event",
+      "description": "Synthetic data only",
+      "starts_at": "2026-12-14T13:06:50.650532Z",
+      "capacity": 3,
+      "free_seats": 1,
+      "status": "published",
+      "organizer_name": "S12 owner"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/swagger/",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "15",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 449\r\n\r\n",
+    "response_body": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Event Flow API</title>\n  <link rel=\"stylesheet\" href=\"https://unpkg.com/swagger-ui-dist@5/swagger-ui.css\">\n</head>\n<body>\n  <div id=\"swagger-ui\"></div>\n  <script src=\"https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js\" crossorigin></script>\n  <script>\n    window.ui = SwaggerUIBundle({ url: \"/swagger/openapi.yaml\", dom_id: \"#swagger-ui\" });\n  </script>\n</body>\n</html>"
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/swagger/openapi.yaml",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "17",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/yaml\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\ncontent-length: 14793\r\n\r\n",
+    "response_body": "openapi: 3.0.3\ninfo:\n  title: Event Flow API\n  version: 0.1.0\n  description: |\n    Сервис регистрации на мероприятия.\n\n    Как пользоваться в Swagger UI:\n    1. `POST /auth/register` — создать аккаунт (роль `organizer` или `participant`).\n    2. `POST /auth/login` — получить `token`.\n    3. Нажать **Authorize** и вставить токен (без слова `Bearer`).\n\n    Пользователь всегда определяется по токену сессии, а не по полям запроса (D-01).\n    Для чужих и несуществующих объектов ответ одинаковый — 404 (D-02).\nservers:\n  - url: /\ntags:\n  - name: system\n    description: Служебные эндпоинты\n  - name: auth\n    description: Аккаунт и сессии\n  - name: profile\n    description: Профиль текущего пользователя\n  - name: events\n    description: Мероприятия\n  - name: registrations\n    description: Записи на мероприятия\n\npaths:\n  /health:\n    get:\n      tags: [system]\n      operationId: health\n      security: []\n      summary: Проверка, что сервер и БД работают\n      responses:\n        \"200\":\n          description: Всё работает\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Health\" }\n              example: { status: ok, db: ok }\n        \"503\":\n          description: БД недоступна\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Health\" }\n              example: { status: error, db: unavailable }\n\n  /auth/register:\n    post:\n      tags: [auth]\n      operationId: registerAccount\n      security: []\n      summary: Создать аккаунт\n      description: Роль выбирается один раз и дальше через API не меняется (SR-08).\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema: { $ref: \"#/components/schemas/RegisterRequest\" }\n      responses:\n        \"201\":\n          description: Аккаунт создан\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Me\" }\n        \"400\": { $ref: \"#/components/responses/BadRequest\" }\n        \"409\":\n          description: Логин уже занят\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Error\" }\n\n  /auth/login:\n    post:\n      tags: [auth]\n      operationId: login\n      security: []\n      summary: Войти и получить токен сессии\n      description: После 5 неверных паролей подряд вход блокируется на 15 минут (SR-10).\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema: { $ref: \"#/components/schemas/LoginRequest\" }\n      responses:\n        \"200\":\n          description: Успешный вход\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/LoginResponse\" }\n        \"400\": { $ref: \"#/components/responses/BadRequest\" }\n        \"401\":\n          description: Неверный логин или пароль\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Error\" }\n        \"429\":\n          description: Аккаунт временно заблокирован после неудачных попыток\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Error\" }\n\n  /auth/logout:\n    post:\n      tags: [auth]\n      operationId: logout\n      summary: Выйти (токен сразу перестаёт работать)\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"204\": { description: Сессия удалена }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n\n  /me:\n    get:\n      tags: [profile]\n      operationId: getMe\n      summary: Мой профиль\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\":\n          description: Профиль\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Me\" }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n    patch:\n      tags: [profile]\n      operationId: updateMe\n      summary: Изменить имя и контакты\n      description: Можно передать только `name` и `contacts`. Любое другое поле (например, `role`) — 400.\n      security: [{ bearerAuth: [] }]\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema: { $ref: \"#/components/schemas/PatchMeRequest\" }\n      responses:\n        \"200\":\n          description: Обновлённый профиль\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Me\" }\n        \"400\": { $ref: \"#/components/responses/BadRequest\" }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n\n  /events:\n    get:\n      tags: [events]\n      operationId: listEvents\n      security: []\n      summary: Список опубликованных мероприятий\n      description: Доступно без входа. Из данных организатора отдаётся только имя (SR-11).\n      responses:\n        \"200\":\n          description: Список мероприятий\n          content:\n            application/json:\n              schema:\n                type: array\n                items: { $ref: \"#/components/schemas/Event\" }\n    post:\n      tags: [events]\n      operationId: createEvent\n      summary: Опубликовать мероприятие (только организатор)\n      description: Организатором становится текущий пользователь.\n      security: [{ bearerAuth: [] }]\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema: { $ref: \"#/components/schemas/CreateEventRequest\" }\n      responses:\n        \"201\":\n          description: Мероприятие опубликовано\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Event\" }\n        \"400\": { $ref: \"#/components/responses/BadRequest\" }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n        \"403\": { $ref: \"#/components/responses/Forbidden\" }\n\n  /events/{id}:\n    get:\n      tags: [events]\n      operationId: getEvent\n      security: []\n      summary: Одно мероприятие\n      parameters: [{ $ref: \"#/components/parameters/EventID\" }]\n      responses:\n        \"200\":\n          description: Мероприятие\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Event\" }\n        \"404\": { $ref: \"#/components/responses/NotFound\" }\n\n  /events/{id}/participants:\n    get:\n      tags: [events]\n      operationId: listParticipants\n      summary: Участники моего мероприятия (только его организатор)\n      description: Для чужого мероприятия — 404 (SR-09).\n      security: [{ bearerAuth: [] }]\n      parameters: [{ $ref: \"#/components/parameters/EventID\" }]\n      responses:\n        \"200\":\n          description: Активные участники\n          content:\n            application/json:\n              schema:\n                type: array\n                items: { $ref: \"#/components/schemas/Participant\" }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n        \"403\": { $ref: \"#/components/responses/Forbidden\" }\n        \"404\": { $ref: \"#/components/responses/NotFound\" }\n\n  /events/{id}/registrations:\n    post:\n      tags: [registrations]\n      operationId: registerForEvent\n      summary: Записаться на мероприятие (только участник)\n      description: Тело запроса не нужно и не читается. Запись идёт на текущего пользователя.\n      security: [{ bearerAuth: [] }]\n      parameters: [{ $ref: \"#/components/parameters/EventID\" }]\n      responses:\n        \"201\":\n          description: Запись создана\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Registration\" }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n        \"403\": { $ref: \"#/components/responses/Forbidden\" }\n        \"404\": { $ref: \"#/components/responses/NotFound\" }\n        \"409\":\n          description: Мест нет или пользователь уже записан\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/Error\" }\n              examples:\n                noSeats: { value: { error: no free seats } }\n                already: { value: { error: already registered } }\n\n  /registrations/my:\n    get:\n      tags: [registrations]\n      operationId: listMyRegistrations\n      summary: Мои записи (включая отменённые)\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\":\n          description: Список записей\n          content:\n            application/json:\n              schema:\n                type: array\n                items: { $ref: \"#/components/schemas/Registration\" }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n\n  /registrations/{id}:\n    delete:\n      tags: [registrations]\n      operationId: cancelRegistration\n      summary: Отменить свою запись\n      description: Для чужой, несуществующей или уже отменённой записи — 404. Место возвращается ровно один раз.\n      security: [{ bearerAuth: [] }]\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: integer, format: int64, minimum: 1 }\n      responses:\n        \"204\": { description: Запись отменена }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n        \"404\": { $ref: \"#/components/responses/NotFound\" }\n\ncomponents:\n  securitySchemes:\n    bearerAuth:\n      type: http\n      scheme: bearer\n      description: Токен из ответа `POST /auth/login`.\n\n  parameters:\n    EventID:\n      name: id\n      in: path\n      required: true\n      schema: { type: integer, format: int64, minimum: 1 }\n\n  responses:\n    BadRequest:\n      description: Некорректный запрос\n      content:\n        application/json:\n          schema: { $ref: \"#/components/schemas/Error\" }\n    Unauthorized:\n      description: Нет токена, токен неверный или истёк\n      content:\n        application/json:\n          schema: { $ref: \"#/components/schemas/Error\" }\n          example: { error: unauthorized }\n    Forbidden:\n      description: Недостаточно прав для роли\n      content:\n        application/json:\n          schema: { $ref: \"#/components/schemas/Error\" }\n          example: { error: forbidden }\n    NotFound:\n      description: Не найдено (или нет доступа)\n      content:\n        application/json:\n          schema: { $ref: \"#/components/schemas/Error\" }\n          example: { error: not found }\n\n  schemas:\n    Error:\n      type: object\n      required: [error]\n      properties:\n        error: { type: string }\n\n    Health:\n      type: object\n      properties:\n        status: { type: string, enum: [ok, error] }\n        db: { type: string, enum: [ok, unavailable] }\n\n    Role:\n      type: string\n      enum: [organizer, participant]\n\n    RegisterRequest:\n      type: object\n      additionalProperties: false\n      required: [login, password, name, role]\n      properties:\n        login: { type: string, minLength: 3, maxLength: 64, example: org }\n        password: { type: string, format: password, minLength: 8, maxLength: 128, example: password123 }\n        name: { type: string, minLength: 1, maxLength: 100, example: Иван Петров }\n        contacts: { type: string, maxLength: 200, example: org@mail.ru }\n        role: { $ref: \"#/components/schemas/Role\" }\n\n    LoginRequest:\n      type: object\n      additionalProperties: false\n      required: [login, password]\n      properties:\n        login: { type: string, example: org }\n        password: { type: string, format: password, example: password123 }\n\n    LoginResponse:\n      type: object\n      properties:\n        token: { type: string }\n        expires_at: { type: string, format: date-time }\n\n    Me:\n      type: object\n      properties:\n        id: { type: integer, format: int64 }\n        login: { type: string }\n        name: { type: string }\n        contacts: { type: string }\n        role: { $ref: \"#/components/schemas/Role\" }\n\n    PatchMeRequest:\n      type: object\n      additionalProperties: false\n      properties:\n        name: { type: string, minLength: 1, maxLength: 100 }\n        contacts: { type: string, maxLength: 200 }\n\n    CreateEventRequest:\n      type: object\n      additionalProperties: false\n      required: [title, starts_at, capacity]\n      properties:\n        title: { type: string, minLength: 1, maxLength: 200, example: Go meetup }\n        description: { type: string, maxLength: 5000, example: Доклады про Go }\n        starts_at: { type: string, format: date-time, description: Время в будущем (RFC 3339), example: \"2030-01-01T10:00:00Z\" }\n        capacity: { type: integer, minimum: 1, maximum: 100000, example: 30 }\n\n    Event:\n      type: object\n      properties:\n        id: { type: integer, format: int64 }\n        title: { type: string }\n        description: { type: string }\n        starts_at: { type: string, format: date-time }\n        capacity: { type: integer }\n        free_seats: { type: integer }\n        status: { type: string, enum: [published, cancelled] }\n        organizer_name: { type: string }\n\n    Participant:\n      type: object\n      properties:\n        name: { type: string }\n        contacts: { type: string }\n        registered_at: { type: string, format: date-time }\n\n    Registration:\n      type: object\n      properties:\n        id: { type: integer, format: int64 }\n        event_id: { type: integer, format: int64 }\n        event_title: { type: string }\n        event_starts_at: { type: string, format: date-time }\n        status: { type: string, enum: [active, cancelled] }\n        created_at: { type: string, format: date-time }\n"
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "18",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "PATCH",
+    "url": "http://app:8080/me",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "19",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/registrations/my",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "20",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "22",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/events",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "24",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/events/1/registrations",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "25",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/1",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "26",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/logout",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "27",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:50 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:54 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 1,
+      "login": "s12-owner",
+      "name": "S12 owner",
+      "contacts": "owner@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "3",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:54 GMT\r\nContent-Length: 201\r\n\r\n",
+    "response_body": [
+      {
+        "name": "S12 alice",
+        "contacts": "alice@example.invalid",
+        "registered_at": "2026-12-13T13:06:50.66278Z"
+      },
+      {
+        "name": "S12 bob",
+        "contacts": "bob@example.invalid",
+        "registered_at": "2026-12-13T13:06:50.670096Z"
+      }
+    ]
+  },
+  {
+    "role": "organizer",
+    "method": "POST",
+    "url": "http://app:8080/events",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "6",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:54 GMT\r\nContent-Length: 203\r\n\r\n",
+    "response_body": {
+      "id": 2,
+      "title": "S12 isolated training event",
+      "description": "Synthetic data only",
+      "starts_at": "2026-12-14T13:06:50.650532Z",
+      "capacity": 3,
+      "free_seats": 3,
+      "status": "published",
+      "organizer_name": "S12 owner"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "POST",
+    "url": "http://app:8080/events/1/registrations",
+    "expected": 403,
+    "status": 403,
+    "zap_message_id": "7",
+    "response_headers": "HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:54 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/1",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "8",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:54 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "other-organizer",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:58 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 2,
+      "login": "s12-other",
+      "name": "S12 other",
+      "contacts": "other@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "other-organizer",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "3",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:06:58 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 104\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 alice",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/registrations/my",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "3",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 176\r\n\r\n",
+    "response_body": [
+      {
+        "id": 1,
+        "event_id": 1,
+        "event_title": "S12 isolated training event",
+        "event_starts_at": "2026-12-14T13:06:50.650532Z",
+        "status": "active",
+        "created_at": "2026-12-13T13:06:50.66278Z"
+      }
+    ]
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 403,
+    "status": 403,
+    "zap_message_id": "5",
+    "response_headers": "HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "POST",
+    "url": "http://app:8080/events",
+    "expected": 403,
+    "status": 403,
+    "zap_message_id": "8",
+    "response_headers": "HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "PATCH",
+    "url": "http://app:8080/me",
+    "expected": 400,
+    "status": 400,
+    "zap_message_id": "9",
+    "response_headers": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 30\r\n\r\n",
+    "response_body": {
+      "error": "invalid JSON body"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "10",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 104\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 alice",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "PATCH",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "11",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 112\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 Alice updated",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/2",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "12",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "POST",
+    "url": "http://app:8080/events/2/registrations",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "13",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 175\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "event_id": 2,
+      "event_title": "S12 isolated training event",
+      "event_starts_at": "2026-12-14T13:06:50.650532Z",
+      "status": "active",
+      "created_at": "2026-12-13T13:07:02.939275Z"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/registrations/my",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "15",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 351\r\n\r\n",
+    "response_body": [
+      {
+        "id": 3,
+        "event_id": 2,
+        "event_title": "S12 isolated training event",
+        "event_starts_at": "2026-12-14T13:06:50.650532Z",
+        "status": "active",
+        "created_at": "2026-12-13T13:07:02.939275Z"
+      },
+      {
+        "id": 1,
+        "event_id": 1,
+        "event_title": "S12 isolated training event",
+        "event_starts_at": "2026-12-14T13:06:50.650532Z",
+        "status": "active",
+        "created_at": "2026-12-13T13:06:50.66278Z"
+      }
+    ]
+  },
+  {
+    "role": "participant",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/3",
+    "expected": 204,
+    "status": 204,
+    "zap_message_id": "16",
+    "response_headers": "HTTP/1.1 204 No Content\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\n\r\n",
+    "response_body": null
+  },
+  {
+    "role": "participant",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/3",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "17",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "POST",
+    "url": "http://app:8080/auth/logout",
+    "expected": 204,
+    "status": 204,
+    "zap_message_id": "18",
+    "response_headers": "HTTP/1.1 204 No Content\r\nDate: Sun, 13 Dec 2026 13:07:02 GMT\r\n\r\n",
+    "response_body": null
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "20",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nDate: Sun, 13 Dec 2026 13:07:03 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  }
+]

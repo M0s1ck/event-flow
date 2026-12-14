@@ -1,0 +1,29 @@
+{
+  "code_commit": "4625cd2e2c091c546358db3c2c6b4aaf12f6902e",
+  "go_version": "go version go1.27.5 linux/amd64",
+  "python_version": "3.14.4",
+  "gcc_version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "postgres_version": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "command": "go test -race -count=1 -timeout=3m -v ./...",
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOCACHE": "temporary fresh build cache",
+    "GOMODCACHE": "temporary module cache",
+    "TEST_DATABASE_URL": "disposable PostgreSQL from docker-compose.test.yml, localhost:15432"
+  },
+  "exit_code": 0,
+  "integration_tests_skipped": false,
+  "top_level_tests_passed": 12,
+  "log": "tests-after.log",
+  "log_sha256": "a8ad649ebcf3e881e9cbd7a17ae59bddd327c4f10b23fbb86ecf49686b21fe9f",
+  "dast_before_commit": "49de8c9d805317ca82a3c24118b58b04df510051",
+  "dast_after_commit": "4625cd2e2c091c546358db3c2c6b4aaf12f6902e",
+  "dast_requests_per_stage": 42,
+  "dast_roles": [
+    "anon",
+    "organizer",
+    "other-organizer",
+    "participant"
+  ],
+  "human_review": "not claimed; see AI_USAGE.md"
+}
