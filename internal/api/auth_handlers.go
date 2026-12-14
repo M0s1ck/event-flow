@@ -82,14 +82,23 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ctx := r.Context()
+	// D-01 / SR-10: проверка блокировки, счётчик ошибок и создание сессии
+	// сериализуются одной строковой блокировкой. Иначе правильный пароль
+	// мог обойти блокировку, установленную параллельным запросом.
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		internalError(w, err)
+		return
+	}
+	defer tx.Rollback()
 
 	var (
 		id          int64
 		hash        string
 		lockedUntil sql.NullTime
 	)
-	err := s.db.QueryRowContext(ctx,
-		`SELECT id, password_hash, locked_until FROM persons WHERE login = $1`,
+	err = tx.QueryRowContext(ctx,
+		`SELECT id, password_hash, locked_until FROM persons WHERE login = $1 FOR UPDATE`,
 		strings.TrimSpace(req.Login),
 	).Scan(&id, &hash, &lockedUntil)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -109,14 +118,18 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !auth.CheckPassword(req.Password, hash) {
-		_, err := s.db.ExecContext(ctx, `
+		_, err := tx.ExecContext(ctx, `
 			UPDATE persons SET
 				failed_logins = CASE WHEN failed_logins + 1 >= $2 THEN 0 ELSE failed_logins + 1 END,
-				locked_until  = CASE WHEN failed_logins + 1 >= $2 THEN now() + $3::interval ELSE locked_until END
+				locked_until  = CASE WHEN failed_logins + 1 >= $2 THEN clock_timestamp() + $3::interval ELSE locked_until END
 			WHERE id = $1`,
 			id, s.cfg.Auth.MaxFailedLogins, s.cfg.Auth.LockoutDuration.String(),
 		)
 		if err != nil {
+			internalError(w, err)
+			return
+		}
+		if err := tx.Commit(); err != nil {
 			internalError(w, err)
 			return
 		}
@@ -129,13 +142,6 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		internalError(w, err)
 		return
 	}
-
-	tx, err := s.db.BeginTx(ctx, nil)
-	if err != nil {
-		internalError(w, err)
-		return
-	}
-	defer tx.Rollback()
 
 	if _, err := tx.ExecContext(ctx,
 		`UPDATE persons SET failed_logins = 0, locked_until = NULL WHERE id = $1`, id); err != nil {

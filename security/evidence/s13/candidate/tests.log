@@ -1,0 +1,1033 @@
+?   	github.com/M0s1ck/event-flow/cmd/server	[no test files]
+=== RUN   TestAccessRequiresSessionIntegration
+2026/12/13 20:21:43 applied migration 001_init.sql
+2026/12/13 20:21:45 [senya-B450M-S2H/h3DhNhGdeq-000001] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.823354169s
+2026/12/13 20:21:47 [senya-B450M-S2H/h3DhNhGdeq-000002] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.845221473s
+2026/12/13 20:21:47 [senya-B450M-S2H/h3DhNhGdeq-000003] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.607798ms
+2026/12/13 20:21:49 [senya-B450M-S2H/h3DhNhGdeq-000004] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 120B in 2.021866457s
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000005] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 2.082623676s
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000006] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 114B in 4.385381ms
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000007] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 8.501953ms
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000008] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 10.258633ms
+=== RUN   TestAccessRequiresSessionIntegration/missing_token
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/POST_/events
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000009] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 318.915µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/POST_/events/1/registrations
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000010] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 104.999µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/DELETE_/registrations/1
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000011] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 294.388µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/GET_/registrations/my
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000012] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 119.476µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/GET_/events/1/participants
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000013] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 139.555µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/GET_/me
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000014] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 104.618µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/PATCH_/me
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000015] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 91.984µs
+=== RUN   TestAccessRequiresSessionIntegration/missing_token/POST_/auth/logout
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000016] "POST http://example.com/auth/logout HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 155.635µs
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/POST_/events
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000017] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.240792ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/POST_/events/1/registrations
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000018] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 962.394µs
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/DELETE_/registrations/1
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000019] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 860.952µs
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/GET_/registrations/my
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000020] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 816.718µs
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/GET_/events/1/participants
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000021] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 941.053µs
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/GET_/me
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000022] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 989.545µs
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/PATCH_/me
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000023] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 1.157243ms
+=== RUN   TestAccessRequiresSessionIntegration/unknown_token/POST_/auth/logout
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000024] "POST http://example.com/auth/logout HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 897.251µs
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000025] "GET http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 200 180B in 2.250645ms
+2026/12/13 20:21:51 [senya-B450M-S2H/h3DhNhGdeq-000026] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 114B in 1.986505ms
+--- PASS: TestAccessRequiresSessionIntegration (7.99s)
+    --- PASS: TestAccessRequiresSessionIntegration/missing_token (0.02s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/POST_/events (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/POST_/events/1/registrations (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/DELETE_/registrations/1 (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/GET_/registrations/my (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/GET_/events/1/participants (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/GET_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/PATCH_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/missing_token/POST_/auth/logout (0.00s)
+    --- PASS: TestAccessRequiresSessionIntegration/unknown_token (0.02s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/POST_/events (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/POST_/events/1/registrations (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/DELETE_/registrations/1 (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/GET_/registrations/my (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/GET_/events/1/participants (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/GET_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/PATCH_/me (0.00s)
+        --- PASS: TestAccessRequiresSessionIntegration/unknown_token/POST_/auth/logout (0.00s)
+=== RUN   TestAccessRegistrationUsesSessionIdentityIntegration
+=== RUN   TestAccessRegistrationUsesSessionIdentityIntegration/person_id
+2026/12/13 20:21:51 applied migration 001_init.sql
+2026/12/13 20:21:53 [senya-B450M-S2H/h3DhNhGdeq-000027] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 2.090425934s
+2026/12/13 20:21:55 [senya-B450M-S2H/h3DhNhGdeq-000028] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 2.00190774s
+2026/12/13 20:21:55 [senya-B450M-S2H/h3DhNhGdeq-000029] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 4.047712ms
+2026/12/13 20:21:57 [senya-B450M-S2H/h3DhNhGdeq-000030] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.856505829s
+2026/12/13 20:21:59 [senya-B450M-S2H/h3DhNhGdeq-000031] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.832861558s
+2026/12/13 20:21:59 [senya-B450M-S2H/h3DhNhGdeq-000032] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 1.945417ms
+2026/12/13 20:22:01 [senya-B450M-S2H/h3DhNhGdeq-000033] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.881508916s
+2026/12/13 20:22:02 [senya-B450M-S2H/h3DhNhGdeq-000034] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.810948126s
+2026/12/13 20:22:03 [senya-B450M-S2H/h3DhNhGdeq-000035] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.389879ms
+2026/12/13 20:22:03 [senya-B450M-S2H/h3DhNhGdeq-000036] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 4.309468ms
+2026/12/13 20:22:03 [senya-B450M-S2H/h3DhNhGdeq-000037] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 7.4976ms
+2026/12/13 20:22:03 [senya-B450M-S2H/h3DhNhGdeq-000038] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.701255ms
+=== RUN   TestAccessRegistrationUsesSessionIdentityIntegration/personId
+2026/12/13 20:22:03 applied migration 001_init.sql
+2026/12/13 20:22:05 [senya-B450M-S2H/h3DhNhGdeq-000039] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.908616401s
+2026/12/13 20:22:06 [senya-B450M-S2H/h3DhNhGdeq-000040] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.841056529s
+2026/12/13 20:22:06 [senya-B450M-S2H/h3DhNhGdeq-000041] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.337135ms
+2026/12/13 20:22:08 [senya-B450M-S2H/h3DhNhGdeq-000042] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.786664333s
+2026/12/13 20:22:10 [senya-B450M-S2H/h3DhNhGdeq-000043] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.870880914s
+2026/12/13 20:22:10 [senya-B450M-S2H/h3DhNhGdeq-000044] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.93854ms
+2026/12/13 20:22:12 [senya-B450M-S2H/h3DhNhGdeq-000045] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.728893223s
+2026/12/13 20:22:14 [senya-B450M-S2H/h3DhNhGdeq-000046] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.875129596s
+2026/12/13 20:22:14 [senya-B450M-S2H/h3DhNhGdeq-000047] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 1.97331ms
+2026/12/13 20:22:14 [senya-B450M-S2H/h3DhNhGdeq-000048] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 5.924729ms
+2026/12/13 20:22:14 [senya-B450M-S2H/h3DhNhGdeq-000049] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 5.788119ms
+2026/12/13 20:22:14 [senya-B450M-S2H/h3DhNhGdeq-000050] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.499813ms
+--- PASS: TestAccessRegistrationUsesSessionIdentityIntegration (22.84s)
+    --- PASS: TestAccessRegistrationUsesSessionIdentityIntegration/person_id (11.65s)
+    --- PASS: TestAccessRegistrationUsesSessionIdentityIntegration/personId (11.18s)
+=== RUN   TestAccessCancellationRequiresOwnerIntegration
+2026/12/13 20:22:14 applied migration 001_init.sql
+2026/12/13 20:22:16 [senya-B450M-S2H/h3DhNhGdeq-000051] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.781830893s
+2026/12/13 20:22:18 [senya-B450M-S2H/h3DhNhGdeq-000052] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.869002774s
+2026/12/13 20:22:18 [senya-B450M-S2H/h3DhNhGdeq-000053] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.116907ms
+2026/12/13 20:22:19 [senya-B450M-S2H/h3DhNhGdeq-000054] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.877287245s
+2026/12/13 20:22:21 [senya-B450M-S2H/h3DhNhGdeq-000055] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 101B in 1.885400131s
+2026/12/13 20:22:21 [senya-B450M-S2H/h3DhNhGdeq-000056] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.238843ms
+2026/12/13 20:22:23 [senya-B450M-S2H/h3DhNhGdeq-000057] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.811018239s
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000058] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.827850671s
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000059] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 1.916171ms
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000060] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 177B in 5.295366ms
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000061] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 7.029512ms
+=== RUN   TestAccessCancellationRequiresOwnerIntegration/other_participant
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000062] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 1.954935ms
+=== RUN   TestAccessCancellationRequiresOwnerIntegration/event_organizer
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000063] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 2.659872ms
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000064] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 204 0B in 3.051924ms
+2026/12/13 20:22:25 [senya-B450M-S2H/h3DhNhGdeq-000065] "DELETE http://example.com/registrations/1 HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 1.547653ms
+--- PASS: TestAccessCancellationRequiresOwnerIntegration (11.23s)
+    --- PASS: TestAccessCancellationRequiresOwnerIntegration/other_participant (0.00s)
+    --- PASS: TestAccessCancellationRequiresOwnerIntegration/event_organizer (0.00s)
+=== RUN   TestAccessPublicationRequiresOrganizerIntegration
+2026/12/13 20:22:25 applied migration 001_init.sql
+2026/12/13 20:22:27 [senya-B450M-S2H/h3DhNhGdeq-000066] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.740195784s
+2026/12/13 20:22:28 [senya-B450M-S2H/h3DhNhGdeq-000067] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.698896512s
+2026/12/13 20:22:28 [senya-B450M-S2H/h3DhNhGdeq-000068] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.371109ms
+2026/12/13 20:22:30 [senya-B450M-S2H/h3DhNhGdeq-000069] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 120B in 1.763711382s
+2026/12/13 20:22:32 [senya-B450M-S2H/h3DhNhGdeq-000070] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.748734847s
+2026/12/13 20:22:32 [senya-B450M-S2H/h3DhNhGdeq-000071] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 114B in 2.628502ms
+2026/12/13 20:22:32 [senya-B450M-S2H/h3DhNhGdeq-000072] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 1.149629ms
+2026/12/13 20:22:32 [senya-B450M-S2H/h3DhNhGdeq-000073] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 4.059413ms
+--- PASS: TestAccessPublicationRequiresOrganizerIntegration (7.09s)
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration
+2026/12/13 20:22:32 applied migration 001_init.sql
+2026/12/13 20:22:34 [senya-B450M-S2H/h3DhNhGdeq-000074] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 118B in 1.720993111s
+2026/12/13 20:22:36 [senya-B450M-S2H/h3DhNhGdeq-000075] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.731711014s
+2026/12/13 20:22:36 [senya-B450M-S2H/h3DhNhGdeq-000076] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 112B in 4.022654ms
+2026/12/13 20:22:37 [senya-B450M-S2H/h3DhNhGdeq-000077] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 118B in 1.733780807s
+2026/12/13 20:22:39 [senya-B450M-S2H/h3DhNhGdeq-000078] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.741706958s
+2026/12/13 20:22:39 [senya-B450M-S2H/h3DhNhGdeq-000079] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 112B in 3.103312ms
+2026/12/13 20:22:41 [senya-B450M-S2H/h3DhNhGdeq-000080] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.722467134s
+2026/12/13 20:22:43 [senya-B450M-S2H/h3DhNhGdeq-000081] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.704855315s
+2026/12/13 20:22:43 [senya-B450M-S2H/h3DhNhGdeq-000082] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 2.521359ms
+2026/12/13 20:22:44 [senya-B450M-S2H/h3DhNhGdeq-000083] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.651638327s
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000084] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.744044498s
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000085] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 4.067008ms
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000086] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 180B in 5.267453ms
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000087] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 180B in 2.838941ms
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000088] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 5.879954ms
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000089] "POST http://example.com/events/2/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 3.637604ms
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/guest
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000090] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 106.311µs
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/other_organizer
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000091] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 1.848123ms
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/registered_participant
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000092] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 1.584032ms
+=== RUN   TestAccessParticipantsRequireEventOwnerIntegration/unregistered_participant
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000093] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 1.873711ms
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000094] "GET http://example.com/events/1/participants HTTP/1.1" from 192.0.2.1:1234 - 200 116B in 4.934572ms
+2026/12/13 20:22:46 [senya-B450M-S2H/h3DhNhGdeq-000095] "GET http://example.com/events/2/participants HTTP/1.1" from 192.0.2.1:1234 - 200 115B in 1.849165ms
+--- PASS: TestAccessParticipantsRequireEventOwnerIntegration (13.93s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/guest (0.00s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/other_organizer (0.00s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/registered_participant (0.00s)
+    --- PASS: TestAccessParticipantsRequireEventOwnerIntegration/unregistered_participant (0.00s)
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration
+2026/12/13 20:22:46 applied migration 001_init.sql
+2026/12/13 20:22:48 [senya-B450M-S2H/h3DhNhGdeq-000096] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 116B in 1.727889971s
+2026/12/13 20:22:50 [senya-B450M-S2H/h3DhNhGdeq-000097] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.754536202s
+2026/12/13 20:22:50 [senya-B450M-S2H/h3DhNhGdeq-000098] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 106B in 3.986185ms
+2026/12/13 20:22:51 [senya-B450M-S2H/h3DhNhGdeq-000099] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.739731334s
+2026/12/13 20:22:53 [senya-B450M-S2H/h3DhNhGdeq-000100] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.689071812s
+2026/12/13 20:22:53 [senya-B450M-S2H/h3DhNhGdeq-000101] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 3.316395ms
+2026/12/13 20:22:55 [senya-B450M-S2H/h3DhNhGdeq-000102] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 122B in 1.721137625s
+2026/12/13 20:22:56 [senya-B450M-S2H/h3DhNhGdeq-000103] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.745655411s
+2026/12/13 20:22:56 [senya-B450M-S2H/h3DhNhGdeq-000104] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 120B in 1.670766ms
+2026/12/13 20:22:58 [senya-B450M-S2H/h3DhNhGdeq-000105] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 126B in 1.687916022s
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000106] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.743599955s
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000107] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 132B in 2.75951ms
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000108] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 178B in 6.580712ms
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000109] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 5.785104ms
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000110] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 4.398166ms
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration/A
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000111] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 200 170B in 2.915125ms
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000112] "GET http://example.com/registrations/my?person_id=3 HTTP/1.1" from 192.0.2.1:1234 - 200 170B in 1.607967ms
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration/B
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000113] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 200 170B in 2.93353ms
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000114] "GET http://example.com/registrations/my?person_id=2 HTTP/1.1" from 192.0.2.1:1234 - 200 170B in 2.718062ms
+=== RUN   TestAccessMyRegistrationsAreIsolatedIntegration/no_registrations
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000115] "GET http://example.com/registrations/my HTTP/1.1" from 192.0.2.1:1234 - 200 3B in 1.953602ms
+2026/12/13 20:23:00 [senya-B450M-S2H/h3DhNhGdeq-000116] "GET http://example.com/registrations/my?person_id=2 HTTP/1.1" from 192.0.2.1:1234 - 200 3B in 1.652482ms
+--- PASS: TestAccessMyRegistrationsAreIsolatedIntegration (13.98s)
+    --- PASS: TestAccessMyRegistrationsAreIsolatedIntegration/A (0.00s)
+    --- PASS: TestAccessMyRegistrationsAreIsolatedIntegration/B (0.01s)
+    --- PASS: TestAccessMyRegistrationsAreIsolatedIntegration/no_registrations (0.00s)
+=== RUN   TestCancellationRegistrationLockOrderIntegration
+2026/12/13 20:23:00 applied migration 001_init.sql
+2026/12/13 20:23:02 [senya-B450M-S2H/h3DhNhGdeq-000117] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 123B in 1.688264332s
+2026/12/13 20:23:03 [senya-B450M-S2H/h3DhNhGdeq-000118] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.707131971s
+2026/12/13 20:23:05 [senya-B450M-S2H/h3DhNhGdeq-000119] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 125B in 1.689709611s
+2026/12/13 20:23:07 [senya-B450M-S2H/h3DhNhGdeq-000120] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 100B in 1.693813107s
+2026/12/13 20:23:07 [senya-B450M-S2H/h3DhNhGdeq-000121] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 171B in 4.07826ms
+2026/12/13 20:23:07 [senya-B450M-S2H/h3DhNhGdeq-000122] "POST http://example.com/events/1/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 4.452459ms
+2026/12/13 20:23:07 [senya-B450M-S2H/h3DhNhGdeq-000123] "POST http://127.0.0.1:43347/events/1/registrations HTTP/1.1" from 127.0.0.1:53868 - 409 31B in 97.650962ms
+2026/12/13 20:23:07 [senya-B450M-S2H/h3DhNhGdeq-000124] "DELETE http://127.0.0.1:43347/registrations/1 HTTP/1.1" from 127.0.0.1:53884 - 204 0B in 38.77067ms
+    concurrency_integration_test.go:80: forced event-lock queue: registration 409, cancellation 204, free=2, active=0, no deadlock
+--- PASS: TestCancellationRegistrationLockOrderIntegration (7.02s)
+=== RUN   TestConcurrentRegistrationsIntegration
+2026/12/13 20:23:07 applied migration 001_init.sql
+2026/12/13 20:23:09 [senya-B450M-S2H/h3DhNhGdeq-000125] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 124B in 1.737893871s
+2026/12/13 20:23:11 [senya-B450M-S2H/h3DhNhGdeq-000126] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.828427865s
+2026/12/13 20:23:12 [senya-B450M-S2H/h3DhNhGdeq-000127] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 126B in 1.769448134s
+2026/12/13 20:23:14 [senya-B450M-S2H/h3DhNhGdeq-000128] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 101B in 1.781379757s
+2026/12/13 20:23:16 [senya-B450M-S2H/h3DhNhGdeq-000129] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 124B in 1.728061387s
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000130] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.832390626s
+=== RUN   TestConcurrentRegistrationsIntegration/last_seat_has_one_winner
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000131] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 6.20464ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000132] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57744 - 201 159B in 17.331167ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000134] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57780 - 409 26B in 74.825592ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000137] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57800 - 409 26B in 73.32564ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000135] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57794 - 409 26B in 77.87407ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000136] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57768 - 409 26B in 76.153419ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000141] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57796 - 409 26B in 79.232013ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000133] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57760 - 409 26B in 88.129577ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000142] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57808 - 409 26B in 86.829913ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000139] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57804 - 409 26B in 88.847497ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000138] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57766 - 409 26B in 92.756405ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000140] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57810 - 409 26B in 93.339139ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000143] "POST http://127.0.0.1:45007/events/1/registrations HTTP/1.1" from 127.0.0.1:57816 - 409 26B in 97.168487ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000144] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 3.751581ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000145] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57862 - 201 158B in 26.282222ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000146] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57832 - 409 26B in 43.8516ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000148] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57830 - 409 26B in 67.274111ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000149] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57902 - 409 26B in 68.141274ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000150] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57906 - 409 26B in 73.799879ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000153] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57894 - 409 26B in 73.464934ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000147] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57870 - 409 26B in 76.844589ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000156] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57878 - 409 26B in 72.993771ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000152] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57834 - 409 26B in 76.728018ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000155] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57932 - 409 26B in 74.918008ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000151] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57916 - 409 26B in 83.173263ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000154] "POST http://127.0.0.1:45007/events/2/registrations HTTP/1.1" from 127.0.0.1:57930 - 409 26B in 82.018965ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000157] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 3.485916ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000159] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:57970 - 201 159B in 10.587275ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000161] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:57980 - 409 26B in 21.392454ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000165] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:58034 - 409 26B in 48.794597ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000164] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:58014 - 409 26B in 52.806741ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000166] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:57996 - 409 26B in 52.940594ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000163] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:58006 - 409 26B in 55.343829ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000162] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:57936 - 409 26B in 65.220949ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000158] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:57934 - 409 26B in 67.491984ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000160] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:57942 - 409 26B in 67.480972ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000168] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:58050 - 409 26B in 71.100522ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000167] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:58046 - 409 26B in 74.871159ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000169] "POST http://127.0.0.1:45007/events/3/registrations HTTP/1.1" from 127.0.0.1:58016 - 409 26B in 74.229162ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000170] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 2.963476ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000172] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58060 - 201 159B in 36.20635ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000173] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58062 - 409 26B in 45.45629ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000176] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58132 - 409 26B in 47.720031ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000175] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58058 - 409 26B in 56.71025ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000180] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58160 - 409 26B in 59.710306ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000178] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58118 - 409 26B in 59.932977ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000181] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58158 - 409 26B in 60.00866ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000182] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58100 - 409 26B in 59.569799ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000171] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58074 - 409 26B in 63.207834ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000179] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58174 - 409 26B in 67.354764ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000174] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58112 - 409 26B in 71.567207ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000177] "POST http://127.0.0.1:45007/events/4/registrations HTTP/1.1" from 127.0.0.1:58148 - 409 26B in 73.551467ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000183] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 3.48741ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000185] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58192 - 201 158B in 27.534995ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000184] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58196 - 409 26B in 35.009842ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000188] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58238 - 409 26B in 56.927682ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000192] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58266 - 409 26B in 64.697016ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000190] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58190 - 409 26B in 70.099786ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000186] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58194 - 409 26B in 74.347226ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000195] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58226 - 409 26B in 75.16737ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000193] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58272 - 409 26B in 77.343484ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000194] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58246 - 409 26B in 79.600261ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000191] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58242 - 409 26B in 81.262471ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000189] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58252 - 409 26B in 82.375681ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000187] "POST http://127.0.0.1:45007/events/5/registrations HTTP/1.1" from 127.0.0.1:58210 - 409 26B in 83.882166ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000196] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 9.225845ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000199] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58292 - 201 159B in 57.788263ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000197] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58310 - 409 26B in 70.875195ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000206] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58364 - 409 26B in 77.181066ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000200] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58288 - 409 26B in 79.316364ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000201] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58312 - 409 26B in 80.52815ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000198] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58304 - 409 26B in 94.110322ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000204] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58322 - 409 26B in 103.307082ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000205] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58378 - 409 26B in 108.85665ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000203] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58334 - 409 26B in 110.157945ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000202] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58350 - 409 26B in 112.710253ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000207] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58374 - 409 26B in 111.763007ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000208] "POST http://127.0.0.1:45007/events/6/registrations HTTP/1.1" from 127.0.0.1:58384 - 409 26B in 111.661264ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000209] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 9.111479ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000211] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58388 - 201 158B in 37.07205ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000212] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58428 - 409 26B in 68.046634ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000215] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58460 - 409 26B in 87.421153ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000213] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58462 - 409 26B in 91.25014ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000221] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58412 - 409 26B in 90.879649ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000220] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58484 - 409 26B in 91.536484ms
+2026/12/13 20:23:18 [senya-B450M-S2H/h3DhNhGdeq-000217] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58446 - 409 26B in 92.902302ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000210] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58396 - 409 26B in 96.176387ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000218] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58470 - 409 26B in 96.575043ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000216] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58468 - 409 26B in 106.005625ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000219] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58494 - 409 26B in 105.54344ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000214] "POST http://127.0.0.1:45007/events/7/registrations HTTP/1.1" from 127.0.0.1:58440 - 409 26B in 116.301168ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000222] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 5.849907ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000224] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58538 - 201 159B in 41.381157ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000223] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58516 - 409 26B in 53.554538ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000227] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58508 - 409 26B in 70.417918ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000226] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58570 - 409 26B in 70.697168ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000230] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58542 - 409 26B in 77.570425ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000225] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58522 - 409 26B in 81.697316ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000232] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58586 - 409 26B in 83.430791ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000231] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58582 - 409 26B in 85.913617ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000234] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58532 - 409 26B in 85.909068ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000229] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58562 - 409 26B in 92.226491ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000228] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58546 - 409 26B in 95.534341ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000233] "POST http://127.0.0.1:45007/events/8/registrations HTTP/1.1" from 127.0.0.1:58578 - 409 26B in 101.247568ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000235] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 172B in 6.59044ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000236] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58602 - 201 159B in 41.128358ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000237] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58626 - 409 26B in 50.422363ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000246] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58700 - 409 26B in 72.632105ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000239] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58618 - 409 26B in 75.007497ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000243] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58672 - 409 26B in 79.374654ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000240] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58666 - 409 26B in 80.309546ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000242] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58654 - 409 26B in 82.75506ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000238] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58608 - 409 26B in 86.861674ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000247] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58716 - 409 26B in 82.257207ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000241] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58640 - 409 26B in 93.226737ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000245] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58688 - 409 26B in 92.469231ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000244] "POST http://127.0.0.1:45007/events/9/registrations HTTP/1.1" from 127.0.0.1:58698 - 409 26B in 92.393417ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000248] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 173B in 3.710001ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000249] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58732 - 201 161B in 40.758627ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000250] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58734 - 409 26B in 42.649541ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000251] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58778 - 409 26B in 57.469428ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000255] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58838 - 409 26B in 57.356234ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000254] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58830 - 409 26B in 60.390123ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000256] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58852 - 409 26B in 64.747792ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000257] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58820 - 409 26B in 67.268791ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000252] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58808 - 409 26B in 73.673008ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000258] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58760 - 409 26B in 78.783654ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000260] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58794 - 409 26B in 78.948286ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000259] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58774 - 409 26B in 80.733819ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000253] "POST http://127.0.0.1:45007/events/10/registrations HTTP/1.1" from 127.0.0.1:58796 - 409 26B in 90.57438ms
+    concurrency_integration_test.go:136: 10 rounds x 12 requests: one 201 and eleven 409; free=0, active=1
+=== RUN   TestConcurrentRegistrationsIntegration/duplicate_registrations_roll_back_seat_decrement
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000261] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.82ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000264] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58862 - 201 162B in 27.189491ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000262] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58866 - 409 31B in 35.084434ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000269] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58896 - 409 31B in 47.092782ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000267] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58864 - 409 31B in 52.537291ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000268] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58962 - 409 31B in 65.265794ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000266] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58914 - 409 31B in 66.058366ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000265] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58908 - 409 31B in 71.242862ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000272] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58978 - 409 31B in 72.763714ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000270] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58928 - 409 31B in 76.452676ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000273] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58932 - 409 31B in 76.877972ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000263] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58892 - 409 31B in 81.251331ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000271] "POST http://127.0.0.1:45007/events/11/registrations HTTP/1.1" from 127.0.0.1:58948 - 409 31B in 81.197298ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000274] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 5.143659ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000275] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59018 - 201 162B in 21.753628ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000277] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59054 - 409 31B in 43.398621ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000284] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:58992 - 409 31B in 65.905226ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000276] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59006 - 409 31B in 67.006443ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000285] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59080 - 409 31B in 74.582953ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000286] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59028 - 409 31B in 79.179153ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000282] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59016 - 409 31B in 84.316891ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000279] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:58990 - 409 31B in 86.088909ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000278] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59046 - 409 31B in 88.77513ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000280] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59070 - 409 31B in 90.912441ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000281] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59078 - 409 31B in 93.273696ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000283] "POST http://127.0.0.1:45007/events/12/registrations HTTP/1.1" from 127.0.0.1:59034 - 409 31B in 95.716546ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000287] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 4.089902ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000288] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59086 - 201 162B in 48.167859ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000289] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59108 - 409 31B in 60.823796ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000291] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59088 - 409 31B in 68.49822ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000292] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59112 - 409 31B in 71.953438ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000298] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59150 - 409 31B in 73.83789ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000293] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59122 - 409 31B in 77.180225ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000290] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59084 - 409 31B in 79.687046ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000294] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59166 - 409 31B in 80.509114ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000296] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59142 - 409 31B in 82.225296ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000297] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59178 - 409 31B in 85.895552ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000299] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59182 - 409 31B in 88.183949ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000295] "POST http://127.0.0.1:45007/events/13/registrations HTTP/1.1" from 127.0.0.1:59128 - 409 31B in 91.001159ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000300] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.734668ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000303] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59192 - 201 162B in 43.886505ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000301] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59186 - 409 31B in 46.774139ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000305] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59188 - 409 31B in 60.866186ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000304] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59184 - 409 31B in 63.526428ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000307] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59250 - 409 31B in 69.779439ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000312] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59284 - 409 31B in 72.187282ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000310] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59264 - 409 31B in 76.238871ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000302] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59190 - 409 31B in 78.692592ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000309] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59242 - 409 31B in 81.257633ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000306] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59228 - 409 31B in 84.033934ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000308] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59222 - 409 31B in 85.11864ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000311] "POST http://127.0.0.1:45007/events/14/registrations HTTP/1.1" from 127.0.0.1:59272 - 409 31B in 85.69395ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000313] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.442094ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000315] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59342 - 201 162B in 20.960124ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000314] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59320 - 409 31B in 42.563738ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000317] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59302 - 409 31B in 58.215442ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000316] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59344 - 409 31B in 61.368247ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000319] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59382 - 409 31B in 63.978955ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000324] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59394 - 409 31B in 65.265033ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000321] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59392 - 409 31B in 66.446692ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000325] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59362 - 409 31B in 69.380904ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000320] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59366 - 409 31B in 71.437771ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000318] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59300 - 409 31B in 74.36013ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000322] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59334 - 409 31B in 76.558948ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000323] "POST http://127.0.0.1:45007/events/15/registrations HTTP/1.1" from 127.0.0.1:59388 - 409 31B in 77.216563ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000326] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.990083ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000327] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59458 - 201 162B in 20.487769ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000328] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59438 - 409 31B in 35.18291ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000332] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59408 - 409 31B in 65.521709ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000329] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59432 - 409 31B in 74.040775ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000330] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59496 - 409 31B in 77.466177ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000338] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59406 - 409 31B in 78.063208ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000331] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59492 - 409 31B in 80.246416ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000335] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59484 - 409 31B in 83.598008ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000333] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59452 - 409 31B in 86.435817ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000334] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59466 - 409 31B in 88.713834ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000337] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59410 - 409 31B in 90.503756ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000336] "POST http://127.0.0.1:45007/events/16/registrations HTTP/1.1" from 127.0.0.1:59470 - 409 31B in 93.107752ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000339] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 2.909594ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000341] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59578 - 201 161B in 27.966653ms
+2026/12/13 20:23:19 [senya-B450M-S2H/h3DhNhGdeq-000340] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59506 - 409 31B in 46.330707ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000349] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59606 - 409 31B in 56.501714ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000348] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59598 - 409 31B in 68.188544ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000342] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59536 - 409 31B in 69.27882ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000350] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59568 - 409 31B in 71.028486ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000347] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59548 - 409 31B in 74.853465ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000344] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59534 - 409 31B in 80.321188ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000345] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59594 - 409 31B in 83.698939ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000343] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59508 - 409 31B in 85.952321ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000346] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59604 - 409 31B in 88.11565ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000351] "POST http://127.0.0.1:45007/events/17/registrations HTTP/1.1" from 127.0.0.1:59554 - 409 31B in 89.984472ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000352] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.501516ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000353] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59624 - 201 162B in 28.99389ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000354] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59626 - 409 31B in 28.793701ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000358] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59674 - 409 31B in 57.147959ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000355] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59622 - 409 31B in 61.5437ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000362] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59696 - 409 31B in 65.145426ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000363] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59682 - 409 31B in 69.042382ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000364] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59620 - 409 31B in 70.879353ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000356] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59660 - 409 31B in 73.714146ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000357] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59628 - 409 31B in 75.983887ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000359] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59672 - 409 31B in 76.847074ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000361] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59706 - 409 31B in 77.853201ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000360] "POST http://127.0.0.1:45007/events/18/registrations HTTP/1.1" from 127.0.0.1:59694 - 409 31B in 81.098952ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000365] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.463073ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000369] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59716 - 201 163B in 39.51989ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000368] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59740 - 409 31B in 41.154026ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000377] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59820 - 409 31B in 46.700759ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000373] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59776 - 409 31B in 51.180659ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000370] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59726 - 409 31B in 58.293481ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000366] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59772 - 409 31B in 59.236447ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000374] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59792 - 409 31B in 61.365041ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000372] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59754 - 409 31B in 63.698785ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000376] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59784 - 409 31B in 65.178158ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000371] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59724 - 409 31B in 66.615452ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000367] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59770 - 409 31B in 69.597163ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000375] "POST http://127.0.0.1:45007/events/19/registrations HTTP/1.1" from 127.0.0.1:59806 - 409 31B in 70.581599ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000378] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.070269ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000379] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59824 - 201 163B in 38.738889ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000381] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59822 - 409 31B in 50.503706ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000383] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59884 - 409 31B in 63.86018ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000384] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59854 - 409 31B in 65.906388ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000380] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59846 - 409 31B in 72.745911ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000387] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59862 - 409 31B in 75.677677ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000389] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59848 - 409 31B in 79.205123ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000390] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59900 - 409 31B in 81.236833ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000385] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59902 - 409 31B in 84.642768ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000386] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59918 - 409 31B in 87.350209ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000382] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59864 - 409 31B in 92.424847ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000388] "POST http://127.0.0.1:45007/events/20/registrations HTTP/1.1" from 127.0.0.1:59920 - 409 31B in 93.791718ms
+    concurrency_integration_test.go:152: 10 rounds x 12 requests: one active registration, eleven rolled-back conflicts
+=== RUN   TestConcurrentRegistrationsIntegration/concurrent_cancellation_returns_one_seat
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000391] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 4.171856ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000392] "POST http://example.com/events/21/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 165B in 6.242661ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000393] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:59958 - 204 0B in 13.398153ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000394] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:59992 - 404 22B in 41.681015ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000396] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:60038 - 404 22B in 62.441772ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000401] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:59934 - 404 22B in 61.931896ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000397] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:59936 - 404 22B in 63.79655ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000404] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:60044 - 404 22B in 63.885338ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000398] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:59976 - 404 22B in 74.458987ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000403] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:60018 - 404 22B in 75.595893ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000399] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:60004 - 404 22B in 77.260447ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000395] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:59970 - 404 22B in 78.215547ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000400] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:59994 - 404 22B in 77.838803ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000402] "DELETE http://127.0.0.1:45007/registrations/131 HTTP/1.1" from 127.0.0.1:60024 - 404 22B in 81.19275ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000405] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.172703ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000406] "POST http://example.com/events/22/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 165B in 4.169773ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000407] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60054 - 204 0B in 40.351596ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000409] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60060 - 404 22B in 63.204347ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000408] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60058 - 404 22B in 66.531392ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000410] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60086 - 404 22B in 67.082297ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000416] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60088 - 404 22B in 68.584724ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000417] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60098 - 404 22B in 72.117078ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000411] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60078 - 404 22B in 76.617598ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000413] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60092 - 404 22B in 78.088456ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000414] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60144 - 404 22B in 81.122025ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000418] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60114 - 404 22B in 84.002044ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000415] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60130 - 404 22B in 84.884717ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000412] "DELETE http://127.0.0.1:45007/registrations/132 HTTP/1.1" from 127.0.0.1:60094 - 404 22B in 86.665371ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000419] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 175B in 3.20793ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000420] "POST http://example.com/events/23/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 164B in 3.178864ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000422] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60204 - 204 0B in 27.241059ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000421] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60158 - 404 22B in 31.550605ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000425] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60258 - 404 22B in 37.759964ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000423] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60156 - 404 22B in 42.514115ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000426] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60160 - 404 22B in 44.249884ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000424] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60164 - 404 22B in 52.2255ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000428] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60210 - 404 22B in 56.617483ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000430] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60242 - 404 22B in 61.586631ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000427] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60162 - 404 22B in 63.542589ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000429] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60220 - 404 22B in 63.626457ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000432] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60240 - 404 22B in 63.660031ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000431] "DELETE http://127.0.0.1:45007/registrations/133 HTTP/1.1" from 127.0.0.1:60218 - 404 22B in 65.349432ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000433] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 3.235482ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000434] "POST http://example.com/events/24/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 165B in 3.476749ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000435] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60338 - 404 22B in 12.806311ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000437] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60328 - 204 0B in 13.055013ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000439] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60362 - 404 22B in 47.626984ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000436] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60290 - 404 22B in 52.243113ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000441] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60274 - 404 22B in 54.216012ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000444] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60380 - 404 22B in 55.20712ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000445] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60348 - 404 22B in 55.800485ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000442] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60278 - 404 22B in 56.031383ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000440] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60326 - 404 22B in 56.724416ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000438] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60360 - 404 22B in 57.139122ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000446] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60276 - 404 22B in 58.911241ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000443] "DELETE http://127.0.0.1:45007/registrations/134 HTTP/1.1" from 127.0.0.1:60350 - 404 22B in 63.044094ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000447] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 175B in 2.581292ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000448] "POST http://example.com/events/25/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 164B in 2.694045ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000449] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60404 - 204 0B in 10.42122ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000451] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60402 - 404 22B in 29.348211ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000452] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60392 - 404 22B in 45.903578ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000453] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60422 - 404 22B in 46.888555ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000457] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60428 - 404 22B in 48.812712ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000456] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60448 - 404 22B in 50.834614ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000450] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60390 - 404 22B in 52.289932ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000455] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60438 - 404 22B in 57.507601ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000459] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60466 - 404 22B in 57.08012ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000458] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60458 - 404 22B in 57.557455ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000454] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60414 - 404 22B in 63.024457ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000460] "DELETE http://127.0.0.1:45007/registrations/135 HTTP/1.1" from 127.0.0.1:60470 - 404 22B in 66.131185ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000461] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 2.493586ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000462] "POST http://example.com/events/26/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 165B in 2.455674ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000465] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60482 - 204 0B in 33.902844ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000464] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60496 - 404 22B in 39.212317ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000466] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60484 - 404 22B in 46.980169ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000468] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60514 - 404 22B in 49.975456ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000463] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60510 - 404 22B in 54.751136ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000474] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60552 - 404 22B in 54.915077ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000469] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60542 - 404 22B in 58.101866ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000472] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60562 - 404 22B in 58.043126ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000473] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60578 - 404 22B in 60.260178ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000471] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60516 - 404 22B in 60.696705ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000467] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60526 - 404 22B in 62.974933ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000470] "DELETE http://127.0.0.1:45007/registrations/136 HTTP/1.1" from 127.0.0.1:60590 - 404 22B in 67.11562ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000475] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 2.920115ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000476] "POST http://example.com/events/27/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 165B in 4.013606ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000478] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60596 - 204 0B in 21.340736ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000477] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60608 - 404 22B in 26.960938ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000481] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60628 - 404 22B in 42.539152ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000480] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60614 - 404 22B in 43.045692ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000479] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60598 - 404 22B in 48.051369ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000485] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60652 - 404 22B in 55.409524ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000482] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60636 - 404 22B in 57.420495ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000484] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60656 - 404 22B in 59.331036ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000486] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60678 - 404 22B in 59.554089ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000488] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60630 - 404 22B in 64.79934ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000487] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60668 - 404 22B in 66.669564ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000483] "DELETE http://127.0.0.1:45007/registrations/137 HTTP/1.1" from 127.0.0.1:60654 - 404 22B in 70.345571ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000489] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 175B in 4.279461ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000490] "POST http://example.com/events/28/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 164B in 4.025319ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000492] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60710 - 204 0B in 27.679359ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000500] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60690 - 404 22B in 32.791939ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000493] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60724 - 404 22B in 44.347358ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000494] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60730 - 404 22B in 46.60589ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000497] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60750 - 404 22B in 48.181786ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000495] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60716 - 404 22B in 50.597094ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000498] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60744 - 404 22B in 50.216132ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000496] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60734 - 404 22B in 54.058303ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000499] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60762 - 404 22B in 56.830257ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000491] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60702 - 404 22B in 60.58381ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000501] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60770 - 404 22B in 57.003415ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000502] "DELETE http://127.0.0.1:45007/registrations/138 HTTP/1.1" from 127.0.0.1:60778 - 404 22B in 58.65784ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000503] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 2.829513ms
+2026/12/13 20:23:20 [senya-B450M-S2H/h3DhNhGdeq-000504] "POST http://example.com/events/29/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 165B in 2.801569ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000506] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60788 - 204 0B in 49.302891ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000505] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60804 - 404 22B in 51.157636ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000507] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60826 - 404 22B in 54.418917ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000510] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60862 - 404 22B in 57.642647ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000513] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60854 - 404 22B in 60.421012ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000516] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60832 - 404 22B in 62.331453ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000515] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60864 - 404 22B in 63.084991ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000509] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60838 - 404 22B in 66.4136ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000512] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60884 - 404 22B in 74.310807ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000508] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60830 - 404 22B in 76.694704ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000514] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60880 - 404 22B in 77.524417ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000511] "DELETE http://127.0.0.1:45007/registrations/139 HTTP/1.1" from 127.0.0.1:60806 - 404 22B in 79.26727ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000517] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 176B in 4.024327ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000518] "POST http://example.com/events/30/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 165B in 4.17364ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000519] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60890 - 204 0B in 44.840633ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000524] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60976 - 404 22B in 52.01985ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000520] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60894 - 404 22B in 53.554699ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000523] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60954 - 404 22B in 56.57862ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000527] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60892 - 404 22B in 64.512747ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000521] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60916 - 404 22B in 65.918361ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000525] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60918 - 404 22B in 66.643646ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000528] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60910 - 404 22B in 67.733381ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000530] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60992 - 404 22B in 67.125459ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000529] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60960 - 404 22B in 68.971027ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000522] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60928 - 404 22B in 73.16272ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000526] "DELETE http://127.0.0.1:45007/registrations/140 HTTP/1.1" from 127.0.0.1:60940 - 404 22B in 74.366893ms
+    concurrency_integration_test.go:169: 10 rounds x 12 requests: one 204 and eleven 404; free=1, active=0
+=== RUN   TestConcurrentRegistrationsIntegration/cancellation_competes_with_re-registration
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000531] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.25071ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000532] "POST http://example.com/events/31/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 2.805737ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000534] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:60994 - 409 31B in 16.992024ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000535] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:60998 - 409 31B in 38.070343ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000533] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32804 - 409 31B in 47.543807ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000541] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32856 - 409 31B in 57.893812ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000536] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:60996 - 409 31B in 60.34607ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000538] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32806 - 409 31B in 61.208084ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000542] "DELETE http://127.0.0.1:45007/registrations/141 HTTP/1.1" from 127.0.0.1:32842 - 204 0B in 63.973716ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000540] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32790 - 201 158B in 69.251028ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000537] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32792 - 409 31B in 71.380242ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000544] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32830 - 409 31B in 72.369978ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000539] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32794 - 409 31B in 74.877611ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000543] "POST http://127.0.0.1:45007/events/31/registrations HTTP/1.1" from 127.0.0.1:32848 - 409 31B in 76.054371ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000545] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 2.867535ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000546] "POST http://example.com/events/32/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 2.358099ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000547] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32886 - 409 31B in 21.879447ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000548] "DELETE http://127.0.0.1:45007/registrations/153 HTTP/1.1" from 127.0.0.1:32864 - 204 0B in 37.522154ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000549] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32924 - 201 158B in 53.246805ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000550] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32970 - 409 31B in 60.228317ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000551] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32922 - 409 31B in 62.88899ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000554] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32912 - 409 31B in 67.169472ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000555] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32946 - 409 31B in 67.886832ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000552] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32866 - 409 31B in 69.282377ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000556] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32958 - 409 31B in 72.309083ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000553] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32890 - 409 31B in 75.754532ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000558] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32934 - 409 31B in 75.940766ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000557] "POST http://127.0.0.1:45007/events/32/registrations HTTP/1.1" from 127.0.0.1:32900 - 409 31B in 77.769792ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000559] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.024703ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000560] "POST http://example.com/events/33/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 2.945953ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000561] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:32990 - 409 31B in 5.37638ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000562] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33046 - 409 31B in 15.806898ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000567] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33010 - 409 31B in 53.831394ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000566] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33060 - 409 31B in 58.168804ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000568] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33028 - 409 31B in 63.380911ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000565] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33004 - 409 31B in 65.018656ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000571] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33090 - 409 31B in 66.517817ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000563] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:32992 - 409 31B in 68.385727ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000572] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33044 - 409 31B in 69.863137ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000569] "DELETE http://127.0.0.1:45007/registrations/165 HTTP/1.1" from 127.0.0.1:32984 - 204 0B in 73.740866ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000570] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33074 - 201 158B in 76.598693ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000564] "POST http://127.0.0.1:45007/events/33/registrations HTTP/1.1" from 127.0.0.1:33024 - 409 31B in 79.532303ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000573] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 2.702572ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000574] "POST http://example.com/events/34/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 2.560413ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000577] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33108 - 409 31B in 37.761667ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000575] "DELETE http://127.0.0.1:45007/registrations/177 HTTP/1.1" from 127.0.0.1:33106 - 204 0B in 39.35114ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000578] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33132 - 201 158B in 54.225711ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000579] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33156 - 409 31B in 58.84789ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000583] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33182 - 409 31B in 60.644065ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000586] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33142 - 409 31B in 63.873997ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000585] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33190 - 409 31B in 65.446907ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000576] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33110 - 409 31B in 68.57748ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000580] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33162 - 409 31B in 70.236104ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000581] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33160 - 409 31B in 72.02792ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000582] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33168 - 409 31B in 72.781388ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000584] "POST http://127.0.0.1:45007/events/34/registrations HTTP/1.1" from 127.0.0.1:33184 - 409 31B in 74.821294ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000587] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 3.027168ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000588] "POST http://example.com/events/35/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 157B in 2.865861ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000591] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33200 - 409 31B in 40.652005ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000590] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33224 - 409 31B in 43.659785ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000592] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33242 - 409 31B in 54.152882ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000599] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33264 - 409 31B in 60.320832ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000596] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33274 - 409 31B in 63.219195ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000595] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33252 - 409 31B in 65.591682ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000594] "DELETE http://127.0.0.1:45007/registrations/189 HTTP/1.1" from 127.0.0.1:33216 - 204 0B in 67.828521ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000593] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33270 - 201 157B in 70.097962ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000589] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33234 - 409 31B in 72.899111ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000598] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33250 - 409 31B in 74.129673ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000597] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33268 - 409 31B in 74.888671ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000600] "POST http://127.0.0.1:45007/events/35/registrations HTTP/1.1" from 127.0.0.1:33276 - 409 31B in 72.969565ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000601] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.010866ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000602] "POST http://example.com/events/36/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 3.225303ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000606] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33344 - 409 31B in 25.819565ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000605] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33342 - 409 31B in 30.86676ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000604] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33308 - 409 31B in 43.743133ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000603] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33328 - 409 31B in 52.561507ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000612] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33392 - 409 31B in 53.564839ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000610] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33354 - 409 31B in 57.437648ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000608] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33306 - 409 31B in 58.397928ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000613] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33362 - 409 31B in 57.035636ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000609] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33364 - 409 31B in 62.563132ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000611] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33372 - 409 31B in 62.361911ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000614] "POST http://127.0.0.1:45007/events/36/registrations HTTP/1.1" from 127.0.0.1:33376 - 409 31B in 62.740368ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000607] "DELETE http://127.0.0.1:45007/registrations/201 HTTP/1.1" from 127.0.0.1:33300 - 204 0B in 67.599958ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000615] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 168B in 2.729523ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000616] "POST http://example.com/events/37/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 157B in 2.798233ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000618] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33428 - 409 31B in 17.174569ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000617] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33408 - 409 31B in 36.360141ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000625] "DELETE http://127.0.0.1:45007/registrations/213 HTTP/1.1" from 127.0.0.1:33478 - 204 0B in 52.362881ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000620] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33440 - 201 157B in 59.615355ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000619] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33432 - 409 31B in 62.114181ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000627] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33490 - 409 31B in 63.358339ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000623] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33486 - 409 31B in 67.832779ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000628] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33410 - 409 31B in 68.83035ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000621] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33426 - 409 31B in 72.147126ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000624] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33462 - 409 31B in 73.971614ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000622] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33446 - 409 31B in 76.152177ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000626] "POST http://127.0.0.1:45007/events/37/registrations HTTP/1.1" from 127.0.0.1:33502 - 409 31B in 77.877967ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000629] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 2.386623ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000630] "POST http://example.com/events/38/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 2.433082ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000631] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33512 - 409 31B in 37.461408ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000633] "DELETE http://127.0.0.1:45007/registrations/225 HTTP/1.1" from 127.0.0.1:33518 - 204 0B in 43.587168ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000632] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33510 - 201 158B in 51.61895ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000638] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33596 - 409 31B in 53.400066ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000637] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33542 - 409 31B in 58.016636ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000642] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33570 - 409 31B in 59.12234ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000636] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33548 - 409 31B in 61.455543ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000641] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33528 - 409 31B in 61.973354ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000635] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33520 - 409 31B in 65.777414ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000634] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33546 - 409 31B in 68.156623ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000640] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33582 - 409 31B in 69.450685ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000639] "POST http://127.0.0.1:45007/events/38/registrations HTTP/1.1" from 127.0.0.1:33574 - 409 31B in 71.6795ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000643] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 2.922078ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000644] "POST http://example.com/events/39/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 2.681412ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000646] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33608 - 409 31B in 7.268075ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000645] "DELETE http://127.0.0.1:45007/registrations/237 HTTP/1.1" from 127.0.0.1:33614 - 204 0B in 35.194482ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000649] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33666 - 201 158B in 44.819764ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000647] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33612 - 409 31B in 46.768498ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000651] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33686 - 409 31B in 48.894877ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000655] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33694 - 409 31B in 51.416006ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000650] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33680 - 409 31B in 52.732942ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000648] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33650 - 409 31B in 55.836825ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000653] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33710 - 409 31B in 58.422364ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000654] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33718 - 409 31B in 58.906552ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000656] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33648 - 409 31B in 64.132055ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000652] "POST http://127.0.0.1:45007/events/39/registrations HTTP/1.1" from 127.0.0.1:33610 - 409 31B in 65.419917ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000657] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 3.174326ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000658] "POST http://example.com/events/40/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 2.586251ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000660] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33754 - 409 31B in 5.169547ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000661] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33772 - 409 31B in 24.601856ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000659] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33746 - 409 31B in 47.353847ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000664] "DELETE http://127.0.0.1:45007/registrations/249 HTTP/1.1" from 127.0.0.1:33770 - 204 0B in 49.679394ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000663] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33732 - 201 158B in 54.733402ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000665] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33792 - 409 31B in 57.989784ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000668] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33824 - 409 31B in 60.321674ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000666] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33804 - 409 31B in 62.345379ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000667] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33786 - 409 31B in 63.971331ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000662] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33774 - 409 31B in 64.963481ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000670] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33802 - 409 31B in 65.73858ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000669] "POST http://127.0.0.1:45007/events/40/registrations HTTP/1.1" from 127.0.0.1:33810 - 409 31B in 68.076892ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000671] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 2.853618ms
+2026/12/13 20:23:21 [senya-B450M-S2H/h3DhNhGdeq-000672] "POST http://example.com/events/41/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 159B in 2.686903ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000674] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33856 - 409 31B in 8.265575ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000673] "DELETE http://127.0.0.1:45007/registrations/261 HTTP/1.1" from 127.0.0.1:33826 - 204 0B in 29.220279ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000676] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33866 - 201 159B in 39.798688ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000679] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33896 - 409 31B in 44.140287ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000677] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33874 - 409 31B in 46.423173ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000681] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33910 - 409 31B in 47.742193ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000684] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33928 - 409 31B in 48.302685ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000675] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33840 - 409 31B in 52.07284ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000682] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33872 - 409 31B in 54.106705ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000683] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33860 - 409 31B in 54.771505ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000680] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33908 - 409 31B in 56.334227ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000678] "POST http://127.0.0.1:45007/events/41/registrations HTTP/1.1" from 127.0.0.1:33894 - 409 31B in 58.458743ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000685] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 2.591682ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000686] "POST http://example.com/events/42/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 159B in 2.487354ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000687] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:33940 - 409 31B in 3.811063ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000688] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:33956 - 409 31B in 5.526765ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000692] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:34006 - 409 31B in 42.135847ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000694] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:34012 - 409 31B in 46.89663ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000693] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:33984 - 409 31B in 49.461582ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000689] "DELETE http://127.0.0.1:45007/registrations/273 HTTP/1.1" from 127.0.0.1:33954 - 204 0B in 53.209514ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000696] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:34050 - 201 159B in 54.870573ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000690] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:33982 - 409 31B in 57.165322ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000691] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:33976 - 409 31B in 57.864798ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000698] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:34034 - 409 31B in 59.552356ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000697] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:34058 - 409 31B in 60.93678ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000695] "POST http://127.0.0.1:45007/events/42/registrations HTTP/1.1" from 127.0.0.1:34020 - 409 31B in 62.312658ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000699] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 2.512692ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000700] "POST http://example.com/events/43/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 159B in 2.689818ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000702] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34074 - 409 31B in 3.913106ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000701] "DELETE http://127.0.0.1:45007/registrations/285 HTTP/1.1" from 127.0.0.1:34080 - 204 0B in 23.814555ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000704] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34078 - 201 159B in 47.159117ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000712] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34164 - 409 31B in 59.007763ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000703] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34076 - 409 31B in 63.484699ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000708] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34134 - 409 31B in 63.863026ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000706] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34160 - 409 31B in 67.288277ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000709] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34138 - 409 31B in 70.365599ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000710] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34156 - 409 31B in 72.108242ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000705] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34118 - 409 31B in 75.191897ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000711] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34150 - 409 31B in 75.287918ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000707] "POST http://127.0.0.1:45007/events/43/registrations HTTP/1.1" from 127.0.0.1:34130 - 409 31B in 76.505597ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000713] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 4.55343ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000714] "POST http://example.com/events/44/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 4.011853ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000719] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34182 - 409 31B in 7.643145ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000716] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34204 - 409 31B in 16.896563ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000718] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34180 - 409 31B in 57.041036ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000725] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34270 - 409 31B in 57.290068ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000720] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34268 - 409 31B in 69.840134ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000717] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34234 - 409 31B in 77.335169ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000723] "DELETE http://127.0.0.1:45007/registrations/297 HTTP/1.1" from 127.0.0.1:34208 - 204 0B in 82.81261ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000724] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34238 - 201 159B in 88.368459ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000715] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34184 - 409 31B in 99.845811ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000721] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34210 - 409 31B in 97.437267ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000722] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34220 - 409 31B in 100.828564ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000726] "POST http://127.0.0.1:45007/events/44/registrations HTTP/1.1" from 127.0.0.1:34254 - 409 31B in 102.450368ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000727] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 4.049164ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000728] "POST http://example.com/events/45/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 5.210405ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000729] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34280 - 409 31B in 21.728871ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000731] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34288 - 409 31B in 33.69513ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000736] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34318 - 409 31B in 50.913573ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000730] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34282 - 409 31B in 60.200744ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000732] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34326 - 409 31B in 77.017988ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000735] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34336 - 409 31B in 79.715229ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000734] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34328 - 409 31B in 87.033388ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000737] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34364 - 409 31B in 89.558705ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000733] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34302 - 409 31B in 92.184752ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000740] "DELETE http://127.0.0.1:45007/registrations/309 HTTP/1.1" from 127.0.0.1:34374 - 204 0B in 102.428015ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000739] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34284 - 201 158B in 107.794967ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000738] "POST http://127.0.0.1:45007/events/45/registrations HTTP/1.1" from 127.0.0.1:34348 - 409 31B in 111.318445ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000741] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 8.496082ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000742] "POST http://example.com/events/46/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 159B in 8.967706ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000743] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34402 - 409 31B in 43.431382ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000744] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34390 - 409 31B in 48.172349ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000747] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34426 - 409 31B in 68.343678ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000752] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34480 - 409 31B in 68.392189ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000746] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34408 - 409 31B in 79.581636ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000745] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34414 - 409 31B in 82.352808ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000749] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34436 - 409 31B in 83.486436ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000748] "DELETE http://127.0.0.1:45007/registrations/321 HTTP/1.1" from 127.0.0.1:34448 - 204 0B in 85.616223ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000750] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34462 - 201 159B in 84.952845ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000753] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34450 - 409 31B in 83.812174ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000751] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34472 - 409 31B in 88.802772ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000754] "POST http://127.0.0.1:45007/events/46/registrations HTTP/1.1" from 127.0.0.1:34470 - 409 31B in 84.735925ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000755] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 3.385516ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000756] "POST http://example.com/events/47/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 159B in 3.158556ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000757] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34496 - 409 31B in 39.4728ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000758] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34522 - 409 31B in 44.843229ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000759] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34514 - 409 31B in 66.008842ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000767] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34606 - 409 31B in 68.543426ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000763] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34586 - 409 31B in 78.4228ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000760] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34554 - 409 31B in 81.530319ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000765] "DELETE http://127.0.0.1:45007/registrations/333 HTTP/1.1" from 127.0.0.1:34592 - 204 0B in 83.701684ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000762] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34524 - 201 159B in 87.98404ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000768] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34498 - 409 31B in 86.889636ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000766] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34596 - 409 31B in 91.06485ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000764] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34582 - 409 31B in 93.555019ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000761] "POST http://127.0.0.1:45007/events/47/registrations HTTP/1.1" from 127.0.0.1:34568 - 409 31B in 95.003013ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000769] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 3.206107ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000770] "POST http://example.com/events/48/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 159B in 3.245091ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000772] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34658 - 409 31B in 12.025532ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000771] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34622 - 409 31B in 16.837952ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000780] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34708 - 409 31B in 76.900575ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000778] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34710 - 409 31B in 96.914837ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000773] "DELETE http://127.0.0.1:45007/registrations/345 HTTP/1.1" from 127.0.0.1:34656 - 204 0B in 118.127279ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000774] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34624 - 201 159B in 133.105026ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000781] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34714 - 409 31B in 136.998394ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000775] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34672 - 409 31B in 141.291551ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000777] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34680 - 409 31B in 143.433881ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000779] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34682 - 409 31B in 146.473542ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000776] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34620 - 409 31B in 150.51432ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000782] "POST http://127.0.0.1:45007/events/48/registrations HTTP/1.1" from 127.0.0.1:34696 - 409 31B in 150.976156ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000783] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 2.970089ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000784] "POST http://example.com/events/49/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 4.887773ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000785] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34722 - 409 31B in 17.985888ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000786] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34772 - 409 31B in 36.9185ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000795] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34848 - 409 31B in 59.086653ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000794] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34838 - 409 31B in 69.854602ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000790] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34790 - 409 31B in 74.202601ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000789] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34746 - 409 31B in 76.757073ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000787] "DELETE http://127.0.0.1:45007/registrations/357 HTTP/1.1" from 127.0.0.1:34736 - 204 0B in 79.806463ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000788] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34778 - 201 159B in 85.607296ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000796] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34806 - 409 31B in 86.121311ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000791] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34812 - 409 31B in 91.884643ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000792] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34744 - 409 31B in 93.084056ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000793] "POST http://127.0.0.1:45007/events/49/registrations HTTP/1.1" from 127.0.0.1:34828 - 409 31B in 95.545021ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000797] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 169B in 4.564401ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000798] "POST http://example.com/events/50/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 158B in 5.336383ms
+2026/12/13 20:23:22 [senya-B450M-S2H/h3DhNhGdeq-000799] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34892 - 409 31B in 6.013337ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000802] "DELETE http://127.0.0.1:45007/registrations/369 HTTP/1.1" from 127.0.0.1:34928 - 204 0B in 38.91362ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000801] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34906 - 201 158B in 83.325451ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000806] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34864 - 409 31B in 86.843388ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000810] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34926 - 409 31B in 89.343968ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000809] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34922 - 409 31B in 92.463851ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000804] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34914 - 409 31B in 95.944738ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000805] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34866 - 409 31B in 97.996346ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000803] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34880 - 409 31B in 99.963424ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000807] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34910 - 409 31B in 102.168994ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000800] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34896 - 409 31B in 103.491902ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000808] "POST http://127.0.0.1:45007/events/50/registrations HTTP/1.1" from 127.0.0.1:34920 - 409 31B in 104.157763ms
+    concurrency_integration_test.go:186: 20 rounds x 12 requests: cancellation and re-registration preserve counters without 500/deadlock
+=== RUN   TestConcurrentRegistrationsIntegration/database_constraints_reject_invalid_state
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000811] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 182B in 3.27682ms
+2026/12/13 20:23:23 [senya-B450M-S2H/h3DhNhGdeq-000812] "POST http://example.com/events/51/registrations HTTP/1.1" from 192.0.2.1:1234 - 201 170B in 3.290406ms
+    concurrency_integration_test.go:205: negative/over-capacity counters and duplicate active registration rejected by named PostgreSQL constraints; state unchanged
+--- PASS: TestConcurrentRegistrationsIntegration (15.62s)
+    --- PASS: TestConcurrentRegistrationsIntegration/last_seat_has_one_winner (1.07s)
+    --- PASS: TestConcurrentRegistrationsIntegration/duplicate_registrations_roll_back_seat_decrement (0.95s)
+    --- PASS: TestConcurrentRegistrationsIntegration/concurrent_cancellation_returns_one_seat (0.84s)
+    --- PASS: TestConcurrentRegistrationsIntegration/cancellation_competes_with_re-registration (1.94s)
+    --- PASS: TestConcurrentRegistrationsIntegration/database_constraints_reject_invalid_state (0.01s)
+=== RUN   TestDataSecurityIntegration
+2026/12/13 20:23:23 applied migration 001_init.sql
+2026/12/13 20:23:25 [senya-B450M-S2H/h3DhNhGdeq-000813] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 130B in 1.793067849s
+2026/12/13 20:23:26 [senya-B450M-S2H/h3DhNhGdeq-000814] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.774175464s
+=== RUN   TestDataSecurityIntegration/password_and_token_storage
+=== RUN   TestDataSecurityIntegration/wrong_password_creates_no_session
+2026/12/13 20:23:30 [senya-B450M-S2H/h3DhNhGdeq-000815] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.869887922s
+=== RUN   TestDataSecurityIntegration/public_event_responses
+2026/12/13 20:23:30 [senya-B450M-S2H/h3DhNhGdeq-000816] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 201 194B in 6.778817ms
+=== RUN   TestDataSecurityIntegration/public_event_responses//events
+2026/12/13 20:23:30 [senya-B450M-S2H/h3DhNhGdeq-000817] "GET http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 200 196B in 2.240597ms
+=== RUN   TestDataSecurityIntegration/public_event_responses//events/1
+2026/12/13 20:23:30 [senya-B450M-S2H/h3DhNhGdeq-000818] "GET http://example.com/events/1 HTTP/1.1" from 192.0.2.1:1234 - 200 194B in 2.216601ms
+--- PASS: TestDataSecurityIntegration (7.37s)
+    --- PASS: TestDataSecurityIntegration/password_and_token_storage (1.78s)
+    --- PASS: TestDataSecurityIntegration/wrong_password_creates_no_session (1.87s)
+    --- PASS: TestDataSecurityIntegration/public_event_responses (0.01s)
+        --- PASS: TestDataSecurityIntegration/public_event_responses//events (0.00s)
+        --- PASS: TestDataSecurityIntegration/public_event_responses//events/1 (0.00s)
+=== RUN   TestProfileFieldsIntegration
+2026/12/13 20:23:30 applied migration 001_init.sql
+2026/12/13 20:23:32 [senya-B450M-S2H/h3DhNhGdeq-000819] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 120B in 2.024086755s
+2026/12/13 20:23:34 [senya-B450M-S2H/h3DhNhGdeq-000820] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.791096272s
+2026/12/13 20:23:34 [senya-B450M-S2H/h3DhNhGdeq-000821] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 200 111B in 3.883841ms
+2026/12/13 20:23:34 [senya-B450M-S2H/h3DhNhGdeq-000822] "PATCH http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 400 30B in 949.569µs
+2026/12/13 20:23:34 [senya-B450M-S2H/h3DhNhGdeq-000823] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 403 22B in 770.319µs
+--- PASS: TestProfileFieldsIntegration (3.97s)
+=== RUN   TestPatchMeRejectsRoleBeforeWriting
+--- PASS: TestPatchMeRejectsRoleBeforeWriting (0.00s)
+=== RUN   TestConcurrentLoginFailuresIntegration
+2026/12/13 20:23:34 applied migration 001_init.sql
+2026/12/13 20:23:36 [senya-B450M-S2H/h3DhNhGdeq-000824] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 125B in 1.733699862s
+2026/12/13 20:23:37 [senya-B450M-S2H/h3DhNhGdeq-000825] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.715053193s
+2026/12/13 20:23:39 [senya-B450M-S2H/h3DhNhGdeq-000826] "POST http://127.0.0.1:34355/auth/login HTTP/1.1" from 127.0.0.1:54052 - 401 38B in 1.771286869s
+2026/12/13 20:23:41 [senya-B450M-S2H/h3DhNhGdeq-000827] "POST http://127.0.0.1:34355/auth/login HTTP/1.1" from 127.0.0.1:54092 - 401 38B in 3.537661718s
+2026/12/13 20:23:43 [senya-B450M-S2H/h3DhNhGdeq-000830] "POST http://127.0.0.1:34355/auth/login HTTP/1.1" from 127.0.0.1:54076 - 401 38B in 5.385577006s
+2026/12/13 20:23:45 [senya-B450M-S2H/h3DhNhGdeq-000829] "POST http://127.0.0.1:34355/auth/login HTTP/1.1" from 127.0.0.1:54094 - 401 38B in 7.359934573s
+2026/12/13 20:23:47 [senya-B450M-S2H/h3DhNhGdeq-000828] "POST http://127.0.0.1:34355/auth/login HTTP/1.1" from 127.0.0.1:54062 - 401 38B in 9.16053562s
+2026/12/13 20:23:47 [senya-B450M-S2H/h3DhNhGdeq-000831] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 429 48B in 1.973811ms
+    lockout_integration_test.go:65: five concurrent incorrect passwords create a lockout; correct password returns 429 without a new session
+--- PASS: TestConcurrentLoginFailuresIntegration (12.72s)
+=== RUN   TestLoginLockoutIntegration
+2026/12/13 20:23:47 applied migration 001_init.sql
+2026/12/13 20:23:49 [senya-B450M-S2H/h3DhNhGdeq-000832] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 123B in 1.863758424s
+2026/12/13 20:23:50 [senya-B450M-S2H/h3DhNhGdeq-000833] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.804953144s
+2026/12/13 20:23:52 [senya-B450M-S2H/h3DhNhGdeq-000834] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.869617629s
+2026/12/13 20:23:54 [senya-B450M-S2H/h3DhNhGdeq-000835] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.766713431s
+2026/12/13 20:23:56 [senya-B450M-S2H/h3DhNhGdeq-000836] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.7651559s
+2026/12/13 20:23:58 [senya-B450M-S2H/h3DhNhGdeq-000837] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.752943524s
+2026/12/13 20:23:59 [senya-B450M-S2H/h3DhNhGdeq-000838] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.781841702s
+2026/12/13 20:24:01 [senya-B450M-S2H/h3DhNhGdeq-000839] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.768872995s
+2026/12/13 20:24:03 [senya-B450M-S2H/h3DhNhGdeq-000840] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.765936739s
+2026/12/13 20:24:05 [senya-B450M-S2H/h3DhNhGdeq-000841] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.767605612s
+2026/12/13 20:24:06 [senya-B450M-S2H/h3DhNhGdeq-000842] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.745446024s
+2026/12/13 20:24:08 [senya-B450M-S2H/h3DhNhGdeq-000843] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 401 38B in 1.77399472s
+2026/12/13 20:24:08 [senya-B450M-S2H/h3DhNhGdeq-000844] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 429 48B in 1.889321ms
+2026/12/13 20:24:08 [senya-B450M-S2H/h3DhNhGdeq-000845] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 429 48B in 3.350741ms
+2026/12/13 20:24:10 [senya-B450M-S2H/h3DhNhGdeq-000846] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.782358231s
+    lockout_integration_test.go:116: four failures reset by success; five failures block correct and incorrect passwords with no new session; simulated expiry restores login
+--- PASS: TestLoginLockoutIntegration (23.37s)
+=== RUN   TestLoginRechecksLockoutAfterConcurrentChangeIntegration
+2026/12/13 20:24:10 applied migration 001_init.sql
+2026/12/13 20:24:12 [senya-B450M-S2H/h3DhNhGdeq-000847] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 201 128B in 1.778337892s
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000848] "POST http://example.com/auth/login HTTP/1.1" from 192.0.2.1:1234 - 200 102B in 1.832910099s
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000849] "POST http://127.0.0.1:36607/auth/login HTTP/1.1" from 127.0.0.1:60040 - 429 48B in 51.93562ms
+    lockout_integration_test.go:211: row-lock barrier: lockout committed before login resumes; HTTP 429 and no new session
+--- PASS: TestLoginRechecksLockoutAfterConcurrentChangeIntegration (3.80s)
+=== RUN   TestResponsesPreventMIMESniffing
+=== RUN   TestResponsesPreventMIMESniffing/GET_/swagger/
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000850] "GET http://example.com/swagger/ HTTP/1.1" from 192.0.2.1:1234 - 200 449B in 61.526µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/swagger/openapi.yaml
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000851] "GET http://example.com/swagger/openapi.yaml HTTP/1.1" from 192.0.2.1:1234 - 200 16210B in 216.961µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/me
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000852] "GET http://example.com/me HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 156.977µs
+=== RUN   TestResponsesPreventMIMESniffing/POST_/events
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000853] "POST http://example.com/events HTTP/1.1" from 192.0.2.1:1234 - 401 25B in 170.834µs
+=== RUN   TestResponsesPreventMIMESniffing/POST_/auth/register
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000854] "POST http://example.com/auth/register HTTP/1.1" from 192.0.2.1:1234 - 400 30B in 277.316µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/events/not-an-id
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000855] "GET http://example.com/events/not-an-id HTTP/1.1" from 192.0.2.1:1234 - 404 22B in 310.619µs
+=== RUN   TestResponsesPreventMIMESniffing/GET_/missing-route
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000856] "GET http://example.com/missing-route HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 31.65µs
+--- PASS: TestResponsesPreventMIMESniffing (0.01s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/swagger/ (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/swagger/openapi.yaml (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/me (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/POST_/events (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/POST_/auth/register (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/events/not-an-id (0.00s)
+    --- PASS: TestResponsesPreventMIMESniffing/GET_/missing-route (0.00s)
+=== RUN   TestReleaseDisablesSwagger
+=== RUN   TestReleaseDisablesSwagger/GET_/swagger
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000857] "GET http://example.com/swagger HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 18.675µs
+=== RUN   TestReleaseDisablesSwagger/GET_/swagger/
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000858] "GET http://example.com/swagger/ HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 13.445µs
+=== RUN   TestReleaseDisablesSwagger/GET_/swagger/openapi.yaml
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000859] "GET http://example.com/swagger/openapi.yaml HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 14.367µs
+=== RUN   TestReleaseDisablesSwagger/HEAD_/swagger
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000860] "HEAD http://example.com/swagger HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 13.085µs
+=== RUN   TestReleaseDisablesSwagger/HEAD_/swagger/
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000861] "HEAD http://example.com/swagger/ HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 20.569µs
+=== RUN   TestReleaseDisablesSwagger/HEAD_/swagger/openapi.yaml
+2026/12/13 20:24:14 [senya-B450M-S2H/h3DhNhGdeq-000862] "HEAD http://example.com/swagger/openapi.yaml HTTP/1.1" from 192.0.2.1:1234 - 404 19B in 18.965µs
+--- PASS: TestReleaseDisablesSwagger (0.00s)
+    --- PASS: TestReleaseDisablesSwagger/GET_/swagger (0.00s)
+    --- PASS: TestReleaseDisablesSwagger/GET_/swagger/ (0.00s)
+    --- PASS: TestReleaseDisablesSwagger/GET_/swagger/openapi.yaml (0.00s)
+    --- PASS: TestReleaseDisablesSwagger/HEAD_/swagger (0.00s)
+    --- PASS: TestReleaseDisablesSwagger/HEAD_/swagger/ (0.00s)
+    --- PASS: TestReleaseDisablesSwagger/HEAD_/swagger/openapi.yaml (0.00s)
+PASS
+ok  	github.com/M0s1ck/event-flow/internal/api	154.116s
+=== RUN   TestPasswordHashing
+--- PASS: TestPasswordHashing (11.37s)
+=== RUN   TestSessionTokenHash
+--- PASS: TestSessionTokenHash (0.00s)
+PASS
+ok  	github.com/M0s1ck/event-flow/internal/auth	14.457s
+?   	github.com/M0s1ck/event-flow/internal/config	[no test files]
+?   	github.com/M0s1ck/event-flow/internal/storage	[no test files]
+?   	github.com/M0s1ck/event-flow/internal/swagger	[no test files]

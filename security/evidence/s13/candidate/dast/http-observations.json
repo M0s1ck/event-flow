@@ -1,0 +1,598 @@
+[
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:26:59 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 1,
+      "login": "s12-owner",
+      "name": "S12 owner",
+      "contacts": "owner@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "4",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:26:59 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T17:26:59.433755816Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "5",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:26:59 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 2,
+      "login": "s12-other",
+      "name": "S12 other",
+      "contacts": "other@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "6",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:26:59 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T17:26:59.742691182Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "7",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:26:59 GMT\r\nContent-Length: 104\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 alice",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "8",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T17:27:00.034865481Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/register",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "9",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 98\r\n\r\n",
+    "response_body": {
+      "id": 4,
+      "login": "s12-bob",
+      "name": "S12 bob",
+      "contacts": "bob@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/login",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "10",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "expires_at": "2026-12-14T17:27:00.337359219Z",
+      "token": "<redacted>"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/health",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "11",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 26\r\n\r\n",
+    "response_body": {
+      "db": "ok",
+      "status": "ok"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/events",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "12",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 205\r\n\r\n",
+    "response_body": [
+      {
+        "id": 1,
+        "title": "S12 isolated training event",
+        "description": "Synthetic data only",
+        "starts_at": "2026-12-14T17:27:00.342303Z",
+        "capacity": 3,
+        "free_seats": 1,
+        "status": "published",
+        "organizer_name": "S12 owner"
+      }
+    ]
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/events/1",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "13",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 203\r\n\r\n",
+    "response_body": {
+      "id": 1,
+      "title": "S12 isolated training event",
+      "description": "Synthetic data only",
+      "starts_at": "2026-12-14T17:27:00.342303Z",
+      "capacity": 3,
+      "free_seats": 1,
+      "status": "published",
+      "organizer_name": "S12 owner"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/swagger/",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "15",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 19\r\n\r\n",
+    "response_body": "404 page not found\n"
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/swagger/openapi.yaml",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "17",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 19\r\n\r\n",
+    "response_body": "404 page not found\n"
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "18",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "PATCH",
+    "url": "http://app:8080/me",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "19",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/registrations/my",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "20",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "22",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/events",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "24",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/events/1/registrations",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "25",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/1",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "26",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "anon",
+    "method": "POST",
+    "url": "http://app:8080/auth/logout",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "27",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:00 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:03 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 1,
+      "login": "s12-owner",
+      "name": "S12 owner",
+      "contacts": "owner@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "3",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:03 GMT\r\nContent-Length: 202\r\n\r\n",
+    "response_body": [
+      {
+        "name": "S12 alice",
+        "contacts": "alice@example.invalid",
+        "registered_at": "2026-12-13T17:27:00.350003Z"
+      },
+      {
+        "name": "S12 bob",
+        "contacts": "bob@example.invalid",
+        "registered_at": "2026-12-13T17:27:00.354746Z"
+      }
+    ]
+  },
+  {
+    "role": "organizer",
+    "method": "POST",
+    "url": "http://app:8080/events",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "6",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:03 GMT\r\nContent-Length: 203\r\n\r\n",
+    "response_body": {
+      "id": 2,
+      "title": "S12 isolated training event",
+      "description": "Synthetic data only",
+      "starts_at": "2026-12-14T17:27:00.342303Z",
+      "capacity": 3,
+      "free_seats": 3,
+      "status": "published",
+      "organizer_name": "S12 owner"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "POST",
+    "url": "http://app:8080/events/1/registrations",
+    "expected": 403,
+    "status": 403,
+    "zap_message_id": "7",
+    "response_headers": "HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:04 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "role": "organizer",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/1",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "8",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:04 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "other-organizer",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:09 GMT\r\nContent-Length: 102\r\n\r\n",
+    "response_body": {
+      "id": 2,
+      "login": "s12-other",
+      "name": "S12 other",
+      "contacts": "other@example.invalid",
+      "role": "organizer"
+    }
+  },
+  {
+    "role": "other-organizer",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "3",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:09 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "1",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 104\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 alice",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/registrations/my",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "3",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 177\r\n\r\n",
+    "response_body": [
+      {
+        "id": 1,
+        "event_id": 1,
+        "event_title": "S12 isolated training event",
+        "event_starts_at": "2026-12-14T17:27:00.342303Z",
+        "status": "active",
+        "created_at": "2026-12-13T17:27:00.350003Z"
+      }
+    ]
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/events/1/participants",
+    "expected": 403,
+    "status": 403,
+    "zap_message_id": "5",
+    "response_headers": "HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "POST",
+    "url": "http://app:8080/events",
+    "expected": 403,
+    "status": 403,
+    "zap_message_id": "8",
+    "response_headers": "HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "PATCH",
+    "url": "http://app:8080/me",
+    "expected": 400,
+    "status": 400,
+    "zap_message_id": "9",
+    "response_headers": "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 30\r\n\r\n",
+    "response_body": {
+      "error": "invalid JSON body"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "10",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 104\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 alice",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "PATCH",
+    "url": "http://app:8080/me",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "11",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 112\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "login": "s12-alice",
+      "name": "S12 Alice updated",
+      "contacts": "alice@example.invalid",
+      "role": "participant"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/2",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "12",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "POST",
+    "url": "http://app:8080/events/2/registrations",
+    "expected": 201,
+    "status": 201,
+    "zap_message_id": "13",
+    "response_headers": "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 175\r\n\r\n",
+    "response_body": {
+      "id": 3,
+      "event_id": 2,
+      "event_title": "S12 isolated training event",
+      "event_starts_at": "2026-12-14T17:27:00.342303Z",
+      "status": "active",
+      "created_at": "2026-12-13T17:27:13.765092Z"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/registrations/my",
+    "expected": 200,
+    "status": 200,
+    "zap_message_id": "15",
+    "response_headers": "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 352\r\n\r\n",
+    "response_body": [
+      {
+        "id": 3,
+        "event_id": 2,
+        "event_title": "S12 isolated training event",
+        "event_starts_at": "2026-12-14T17:27:00.342303Z",
+        "status": "active",
+        "created_at": "2026-12-13T17:27:13.765092Z"
+      },
+      {
+        "id": 1,
+        "event_id": 1,
+        "event_title": "S12 isolated training event",
+        "event_starts_at": "2026-12-14T17:27:00.342303Z",
+        "status": "active",
+        "created_at": "2026-12-13T17:27:00.350003Z"
+      }
+    ]
+  },
+  {
+    "role": "participant",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/3",
+    "expected": 204,
+    "status": 204,
+    "zap_message_id": "16",
+    "response_headers": "HTTP/1.1 204 No Content\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\n\r\n",
+    "response_body": null
+  },
+  {
+    "role": "participant",
+    "method": "DELETE",
+    "url": "http://app:8080/registrations/3",
+    "expected": 404,
+    "status": 404,
+    "zap_message_id": "17",
+    "response_headers": "HTTP/1.1 404 Not Found\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 22\r\n\r\n",
+    "response_body": {
+      "error": "not found"
+    }
+  },
+  {
+    "role": "participant",
+    "method": "POST",
+    "url": "http://app:8080/auth/logout",
+    "expected": 204,
+    "status": 204,
+    "zap_message_id": "18",
+    "response_headers": "HTTP/1.1 204 No Content\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\n\r\n",
+    "response_body": null
+  },
+  {
+    "role": "participant",
+    "method": "GET",
+    "url": "http://app:8080/me",
+    "expected": 401,
+    "status": 401,
+    "zap_message_id": "20",
+    "response_headers": "HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nDate: Sun, 13 Dec 2026 17:27:13 GMT\r\nContent-Length: 25\r\n\r\n",
+    "response_body": {
+      "error": "unauthorized"
+    }
+  }
+]

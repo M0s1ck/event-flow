@@ -5,9 +5,7 @@
 **Название команды:** dev sell ops
 **Название продукта:** event flow
 **Коды участников:** `M1`, `M2`, `M3`
-**Статус ранней калибровки:** `черновик`
-
-*После обратной связи преподавателя обновите статус: `согласовано`, `согласовано с условиями`, `требуется корректировка` или `требуется другая тема`.*
+**Статус ранней калибровки:** `согласовано`
 
 ## 1. Назначение
 
@@ -120,7 +118,7 @@ Event Flow — сервис регистрации на мероприятия. 
 
 ## 9. Стек и путь к первой работающей версии
 
-**Основные технологии:** Go 1.26 (веб-API на роутере `github.com/go-chi/chi/v5`), PostgreSQL 16, драйвер `github.com/lib/pq` через `database/sql`, SQL-миграции встроены в бинарник и применяются при старте (`internal/storage`), настройки из переменных окружения (`internal/config`), Docker Compose для локального запуска.
+**Основные технологии:** Go 1.27.5 (директива `go.mod` — 1.26; веб-API на роутере `github.com/go-chi/chi/v5`), PostgreSQL 16, драйвер `github.com/lib/pq` через `database/sql`, SQL-миграции встроены в бинарник и применяются при старте (`internal/storage`), настройки из переменных окружения (`internal/config`), Docker Compose для локального запуска.
 **Технологии, новые для команды:** уточняется командой после первого технического опыта.
 **Внешние сервисы, необходимые для запуска:** локальный экземпляр PostgreSQL (например, поднятый через Docker); внешних облачных сервисов не требуется.
 **Как основные сценарии будут запускаться и проверяться при недоступности внешних сервисов:** все три сценария (публикация мероприятия, регистрация, отмена регистрации) работают только с локальной PostgreSQL и не обращаются к внешним сервисам, поэтому для проверки достаточно локально поднятой базы данных.
@@ -129,7 +127,7 @@ Event Flow — сервис регистрации на мероприятия. 
 
 ## 10. Локальный запуск
 
-**Требования к окружению:** Docker Desktop (или Docker Engine) с Docker Compose v2. Для запуска без Docker: Go 1.26+ и PostgreSQL 16.
+**Требования к окружению:** Docker Desktop (или Docker Engine) с Docker Compose v2. Для воспроизведения кандидата без Docker: Go 1.27.5 и PostgreSQL 16.
 
 **Команды установки и запуска** (из корня репозитория):
 
@@ -138,6 +136,8 @@ docker compose up --build
 ```
 
 Поднимаются два контейнера: `db` (PostgreSQL) и `app` (сервер на `127.0.0.1:8080`). При старте сервер сам применяет миграции схемы.
+
+Swagger в конфигурации выпуска отключён. Для разработки его можно включить переменной `SWAGGER_ENABLED=true` при запуске сервера; такой режим требует отдельной обработки F-10 и не входит в решение EK3.
 
 Без Docker для сервера (БД всё равно нужна, например `docker compose up -d db`):
 
@@ -158,7 +158,7 @@ curl http://127.0.0.1:8080/health
 Минимальный сценарий (по желанию):
 
 ```bash
-curl -X POST http://127.0.0.1:8080/auth/register -H "Content-Type: application/json" -d '{"login":"org","password":"password123","name":"Org","contacts":"org@mail.ru","role":"organizer"}'
+curl -X POST http://127.0.0.1:8080/auth/register -H "Content-Type: application/json" -d '{"login":"org","password":"password123","name":"Org","contacts":"org@example.invalid","role":"organizer"}'
 curl -X POST http://127.0.0.1:8080/auth/login -H "Content-Type: application/json" -d '{"login":"org","password":"password123"}'
 # в ответе {"token":"..."}; дальше заголовок Authorization: Bearer <token>
 curl http://127.0.0.1:8080/events
@@ -179,7 +179,7 @@ curl http://127.0.0.1:8080/events
 
 ## 12. Сборка и тесты (S08)
 
-[GitHub Actions](https://github.com/M0s1ck/event-flow/actions/workflows/ci.yaml) запускается при push и pull request. Workflow поднимает PostgreSQL 16, использует Go 1.27.5 (обновлено в S11), собирает сервер и выполняет все тесты с `TEST_DATABASE_URL`, включая интеграционные S06–S07. Команды находятся непосредственно в `.github/workflows/ci.yaml`.
+[GitHub Actions](https://github.com/M0s1ck/event-flow/actions/workflows/ci.yaml) запускается при push и pull request. Workflow поднимает PostgreSQL 16, использует Go 1.27.5 (обновлено в S11), собирает сервер и выполняет все тесты с `TEST_DATABASE_URL`, включая интеграционные S06–S07 и S13. Команды находятся непосредственно в `.github/workflows/ci.yaml`.
 
 В artifact `s08-evidence-<SHA>-<attempt>` сохраняются лог тестов, собранный бинарник, фактический `checked_commit` и версии Go/PostgreSQL. Результаты загружаются также при ошибке; срок хранения — 30 дней. Для PR `checked_commit` может обозначать временный merge-коммит GitHub. Успешный запуск должен содержать `PASS` для интеграционных тестов, а не `SKIP`.
 
@@ -188,7 +188,7 @@ curl http://127.0.0.1:8080/events
 ```bash
 go build -o build/server ./cmd/server
 docker compose -f docker-compose.test.yml up -d --wait
-TEST_DATABASE_URL='postgres://eventflow_test:eventflow_test@127.0.0.1:15432/eventflow_test?sslmode=disable' go test -race -count=1 -timeout=3m -v ./...
+TEST_DATABASE_URL='postgres://eventflow_test:eventflow_test@127.0.0.1:15432/eventflow_test?sslmode=disable' go test -race -count=1 -timeout=5m -v ./...
 docker compose -f docker-compose.test.yml down --volumes
 ```
 
@@ -203,7 +203,7 @@ docker compose -f docker-compose.test.yml down --volumes
 
 Фактические результаты этих сценариев находятся в логе тестов соответствующего запуска CI. Они подтверждают перечисленные свойства, а не безопасность всех функций приложения.
 
-По S08 другой участник должен повторить сборку, тесты и запуск стенда на указанном коммите. После повторения нужно указать его M-номер, версию и результат. Пока этот шаг не подтверждён.
+Повторное воспроизведение S08: **M1, 13 декабря 2026 года**, проверенный код — `2e77bf5fce56cd39065f2e9778cfb834aca41d1a`. Сборка сервера, тесты с PostgreSQL и `-race` без пропусков и запуск через Docker Compose прошли успешно; `/health` вернул 200. Результаты: [команды и коды возврата](security/evidence/s13/candidate/run-info.json), [тесты](security/evidence/s13/candidate/tests.log), [проверка запуска](security/evidence/s13/candidate/release-smoke.json). Основу сборки и стенда S08 подготовил M3.
 
 ## 13. SAST и поиск секретов (S09)
 
@@ -276,3 +276,54 @@ python3 scripts/collect_dast.py --stage after --expect-fixed
 Ожидается код 0 и `completed: true` в `artifacts/s12/after/run-info.json`; все статусы совпадают с ожидаемыми и все ответы имеют `nosniff`. Скрипт сам удаляет одноразовый стенд. Если папка результата уже существует, используйте `--output artifacts/s12/repeat-1`. Для исторического сравнения переключитесь на указанный в `run-info.json` коммит; название стадии само код не меняет.
 
 DAST не проверяет конкурентность T-02/T-03/T-04, блокировку входа SR-10, TLS/reverse proxy, исполнение Swagger в браузере или CDN. Сводка всех классов и оставшихся пробелов находится в конце единого [реестра](FINDINGS_REGISTER.md#сводка-классов-проверок-после-s12). S09/S11 остаются историческими проверками своих версий; SBOM S11 не объявляется SBOM нового образа S12. Критерий допуска, итоговый Evidence Index и Release Decision относятся к S13.
+
+## 16. Кандидат и проверки EK3 (S13)
+
+Образ собирается локально: `event-flow:ek3-candidate` — локальный Docker-тег. В отчётах сохранён image ID проверенного образа; публикация в registry не выполнялась. [EK3, §2.1](https://github.com/hse-rbpo-bachelor-2026/course/blob/main/assessment/EK3.md#21-работоспособный-кандидат) требует идентификатор или digest образа и воспроизводимую сборку, без требования публикации. Для DAST используется `docker-compose.dast.yml`.
+
+
+Вход в комплект: [индекс свидетельств](EVIDENCE_INDEX.md), [решение о выпуске](RELEASE_DECISION.md), [актуальный реестр](FINDINGS_REGISTER.md#s13-кандидат-ek3), [первичные результаты](security/evidence/s13/README.md). Проверенный код приложения — `2e77bf5`. Дополнительный тест истечения сессии и его результат описаны в [E-01](EVIDENCE_INDEX.md#истечение-сессии).
+
+Исправлены обход блокировки входа при конкурентном запросе и deadlock при одновременных отмене/повторной записи. Конкурентность T-02/T-03/T-04 и SR-10 подтверждены отдельными интеграционными сценариями. Swagger отключён в конфигурации выпуска; оставшиеся четыре записи Debian разобраны как остаток F-07 для локального учебного контура. Функциональное ядро сохранено.
+
+**Окружение полного прогона:** Linux amd64, Go 1.27.5 и C-компилятор для `-race`, Python 3.12+, Docker с Compose v2+, Syft 1.57.1, Trivy 0.76.2, Gitleaks 8.30.1. Бинарники доступны через `PATH`; версии и [контрольные суммы загрузок](security/evidence/s13/tool-downloads.json) сохранены. Syft/Trivy устанавливаются из официальных релизов с проверкой SHA-256, как в CI; Gitleaks — из его официального релиза и checksums. Semgrep 1.175.0 и ZAP 2.17.1 запускаются из закреплённых Docker-образов автоматически. Нужна полная история Git и доступ для загрузки образов/базы Trivy.
+
+Из корня репозитория выберите проверяемую версию. Замените `SHA_КОМПЛЕКТА` полным хешем коммита с документами и отчётами. После публикации тега вместо хеша можно указать `ek3`.
+
+```bash
+git fetch origin --tags
+git switch --detach SHA_КОМПЛЕКТА
+git rev-parse HEAD
+git status --short
+```
+
+Сверьте SHA и убедитесь, что рабочее дерево чистое. Для одноразовых стендов с искусственными данными нужны свободные порты `15432`, `18082`, `18092`, `18083`, `15435`.
+
+```bash
+python3 scripts/verify_release.py --output artifacts/s13/repeat-1
+```
+
+Ожидается пустой `git status`, код завершения 0, `completed: true` в `run-info.json`, 18 тестов верхнего уровня без пропусков и гонок памяти, 5 проверок коллектора и 42 ожидаемых HTTP-ответа DAST. Сохранённый прогон имеет 2 разобранных SAST-сигнала, 0 секретов/SCA, 4 записи `UNKNOWN` в образе и 5 информационных ZAP alerts. Новая база Trivy может изменить набор находок и решение; она фиксируется SHA-256 в метаданных каждого прогона.
+
+Сценарий сам собирает сервер, поднимает тестовую PostgreSQL, выполняет `go vet` и тесты с `-race`, SAST/поиск секретов/SCA, создаёт SBOM, запускает DAST и обычный Compose на одном образе, проверяет гейт и удаляет стенды. Каждый новый output должен отсутствовать до запуска. Секреты в DAST-отчётах редактируются; реальные данные и действующие токены не используются. Поиск секретов дерева выполняется по точному `git archive` коммита, без игнорируемых результатов сборки.
+
+Короткая демонстрация исправлений — при работающей одноразовой БД из раздела 12:
+
+```bash
+TEST_DATABASE_URL='postgres://eventflow_test:eventflow_test@127.0.0.1:15432/eventflow_test?sslmode=disable' go test -count=1 -timeout=1m -v ./internal/api -run 'TestLoginRechecksLockoutAfterConcurrentChangeIntegration|TestCancellationRegistrationLockOrderIntegration'
+```
+
+Ожидаются 429 без новой сессии для конкурентного входа и 409/204 без deadlock для регистрации/отмены. Полный конкурентный тест дополнительно отправляет 600 запросов и проверяет итоговые данные, включая прямой контроль ограничений БД.
+
+Для отдельной демонстрации продукта с новыми учебными данными:
+
+```bash
+APP_PORT=18080 DB_PORT=15433 docker compose -p eventflow-ek3-demo up -d --build --wait
+curl --fail http://127.0.0.1:18080/health
+curl -i http://127.0.0.1:18080/swagger/
+docker compose -p eventflow-ek3-demo down --volumes
+```
+
+Ожидаются `/health` 200 с `{"db":"ok","status":"ok"}` и Swagger 404 с `nosniff`. Оцениваемый контур — локальный; TLS, внешний reverse proxy, браузерный UI и нагрузка не подтверждены.
+
+За 48 часов до защиты передайте URL репозитория и полный SHA комплекта (`git rev-parse HEAD` на выбранной версии) либо опубликованный тег `ek3`. Коммит `2e77bf5` предшествует добавлению отчётов и решения о выпуске.

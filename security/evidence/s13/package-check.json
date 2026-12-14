@@ -1,0 +1,9 @@
+{
+  "checked_tree": "2a0ebe365e7b03e5381302c65c9246d089b8c5f4",
+  "scope": "staged EK3 source, documentation and evidence before updating this check result; excludes ignored local files",
+  "started_at": "2026-12-13T20:02:21.558322+00:00",
+  "gitleaks_version": "8.30.1",
+  "exit_code": 0,
+  "finished_at": "2026-12-13T20:02:22.760569+00:00",
+  "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

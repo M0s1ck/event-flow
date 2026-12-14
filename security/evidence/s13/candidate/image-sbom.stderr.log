@@ -1,0 +1,1 @@
+[0010] ERROR failed to fetch latest version: Get "https://toolbox-data.anchore.io/syft/releases/latest/VERSION": net/http: TLS handshake timeout

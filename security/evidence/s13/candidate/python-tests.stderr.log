@@ -1,0 +1,10 @@
+test_cleanup_timeout_still_saves_incomplete_metadata (test_collect_dast.CollectorTests.test_cleanup_timeout_still_saves_incomplete_metadata) ... ok
+test_failed_cleanup_cannot_report_success (test_collect_dast.CollectorTests.test_failed_cleanup_cannot_report_success) ... ok
+test_nosniff_requires_exact_header_value (test_collect_dast.CollectorTests.test_nosniff_requires_exact_header_value) ... ok
+test_startup_error_is_preserved_and_cleanup_runs (test_collect_dast.CollectorTests.test_startup_error_is_preserved_and_cleanup_runs) ... ok
+test_success_is_reported_after_successful_cleanup (test_collect_dast.CollectorTests.test_success_is_reported_after_successful_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK

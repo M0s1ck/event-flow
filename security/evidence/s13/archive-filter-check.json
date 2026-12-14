@@ -1,0 +1,33 @@
+{
+  "checked_commit": "2e77bf5fce56cd39065f2e9778cfb834aca41d1a",
+  "checked_at": "2026-12-13T17:24:48.290149+00:00",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "source": "scripts/verify_release.py",
+  "source_sha256": "d3a1edc8c89ab654ded3cc3a71b41b1bc0d4a146cda4c6326173e388061903a5",
+  "source_line": 122,
+  "filter": "data",
+  "archive_source": "git archive of checked_commit; not an external tar upload",
+  "checks": [
+    {
+      "case": "normal file",
+      "entry": "safe.txt",
+      "exception": null,
+      "escaped_destination": false,
+      "passed": true
+    },
+    {
+      "case": "parent traversal",
+      "entry": "../escape.txt",
+      "exception": "OutsideDestinationError",
+      "escaped_destination": false,
+      "passed": true
+    },
+    {
+      "case": "escaping symlink",
+      "entry": "link",
+      "exception": "LinkOutsideDestinationError",
+      "escaped_destination": false,
+      "passed": true
+    }
+  ]
+}

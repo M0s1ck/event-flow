@@ -1,0 +1,24 @@
+Name:      gcr.io/distroless/static-debian12:nonroot
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+           
+Manifests: 
+  Name:      gcr.io/distroless/static-debian12:nonroot@sha256:52dcfbabb7457ea47c82f6e13af8c8a4a1d9f7b0145142b3ecab20f2b888411d
+  MediaType: application/vnd.oci.image.manifest.v1+json
+  Platform:  linux/amd64
+             
+  Name:      gcr.io/distroless/static-debian12:nonroot@sha256:06c3c14b7fa252d9f4285242d2d665ce3b51f74b02d3c529464f220f2912aecb
+  MediaType: application/vnd.oci.image.manifest.v1+json
+  Platform:  linux/arm64/v8
+             
+  Name:      gcr.io/distroless/static-debian12:nonroot@sha256:ed55430d277931fc5a82b9994d26933d21dca79b95f4e4290168c4d894da7b3a
+  MediaType: application/vnd.oci.image.manifest.v1+json
+  Platform:  linux/arm/v7
+             
+  Name:      gcr.io/distroless/static-debian12:nonroot@sha256:f8f7116c7de2f0c41b95a8dd068b9a0afb099c0663c9b75192e935d1b8ac4f15
+  MediaType: application/vnd.oci.image.manifest.v1+json
+  Platform:  linux/s390x
+             
+  Name:      gcr.io/distroless/static-debian12:nonroot@sha256:9154fe977c987d184361dcf0943da6a06505723bf9e9e25289407d434decd6d4
+  MediaType: application/vnd.oci.image.manifest.v1+json
+  Platform:  linux/ppc64le

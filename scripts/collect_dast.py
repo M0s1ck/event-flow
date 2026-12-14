@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run S12 passive DAST against an isolated, disposable local Compose project.
+"""Run passive DAST against an isolated, disposable local Compose project.
 
 Python 3 standard library + Docker Compose. No configurable external target.
 Alerts are ZAP API results; HTTP observations are separately labelled.
@@ -204,8 +204,12 @@ class Scan:
             regs.append(registration["id"])
         alice_reg, bob_reg = regs
 
-        for path in ["/health", "/events", f"/events/{event_id}", "/swagger/", "/swagger/openapi.yaml"]:
+        for path in ["/health", "/events", f"/events/{event_id}"]:
             self.request("GET", path, 200)
+        for path in ["/swagger/", "/swagger/openapi.yaml"]:
+            value = self.request("GET", path, 404)
+            if "unpkg.com" in str(value) or "SwaggerUIBundle" in str(value):
+                raise RuntimeError("Disabled Swagger returned CDN content")
         for method, path, body in [
             ("GET", "/me", None), ("PATCH", "/me", {"name": "Denied"}),
             ("GET", "/registrations/my", None), ("GET", f"/events/{event_id}/participants", None),
@@ -293,7 +297,7 @@ def main() -> int:
     info = {"stage": args.stage, "completed": False, "started_at": datetime.now(timezone.utc).isoformat(),
             "commit": command("git", "rev-parse", "HEAD"),
             "git_status": command("git", "status", "--porcelain"),
-            "scope": json.loads(SCOPE.read_text()), "active_scan": False,
+            "scope": json.loads(SCOPE.read_text()), "active_scan": False, "swagger_enabled": False,
             "redaction": "Passwords, issued tokens and Authorization values replaced with <redacted>"}
     try:
         with (output / "compose-build.log").open("w") as log:
@@ -325,8 +329,8 @@ def main() -> int:
         save(output / "http-observations.json", scan.observations)
         # Never persist ZAP sessions or container logs containing live credentials.
         info["sha256"] = {p.name: digest(p) for p in sorted(output.iterdir()) if p.is_file()}
-        info["config_sha256"] = {str(p.relative_to(ROOT)): digest(p) for p in
-                                 [SCOPE, ROOT / "docker-compose.dast.yml", Path(__file__).resolve()]}
+        configs = [SCOPE, ROOT / "docker-compose.dast.yml", Path(__file__).resolve()]
+        info["config_sha256"] = {str(p.relative_to(ROOT)): digest(p) for p in configs}
         try:
             info["cleanup_exit_code"] = subprocess.run(
                 [*compose, "down", "--volumes", "--remove-orphans"],
